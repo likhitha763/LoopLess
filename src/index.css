@@ -1,0 +1,279 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-midnight: var(--background);
+  --color-sidebar-navy: var(--sidebar);
+  --color-deep-navy: var(--surface-secondary);
+  --color-card-navy: var(--surface);
+  --color-elevated-navy: var(--surface-elevated);
+  --color-active-nav: var(--active-nav);
+  --color-hero-indigo: #3730A3;
+  --color-electric-indigo: #6366F1;
+  --color-violet: #8B5CF6;
+  --color-electric-cyan: #22D3EE;
+  --color-neon-cyan: #67E8F9;
+  --color-text-primary: var(--foreground);
+  --color-text-secondary: var(--foreground-secondary);
+  --color-text-muted: var(--foreground-muted);
+  --color-border-subtle: var(--border);
+  --color-success: #34D399;
+  --color-warning: #FBBF24;
+  --color-error: #FB7185;
+  --color-accent-foreground: var(--accent-foreground);
+  --color-indigo-foreground: #F8FAFC;
+
+  /* Typography */
+  --font-display: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-headline: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-title: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-body: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-label: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "Source Code Pro", ui-monospace, SFMono-Regular, monospace;
+
+  /* Radius Scale */
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 18px;
+}
+
+:root,
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --background: #0B1020;
+  --sidebar: #0D1528;
+  --surface-secondary: #111A2E;
+  --surface: #171F35;
+  --surface-elevated: #202B45;
+  --active-nav: #252B55;
+  --hover: #202B45;
+  --foreground: #F8FAFC;
+  --foreground-secondary: #94A3B8;
+  --foreground-muted: #64748B;
+  --border: #29344D;
+  --accent-foreground: #0B1020;
+  --chart-grid: #29344D;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --background: #F8FAFC;
+  --sidebar: #FFFFFF;
+  --surface-secondary: #F1F5F9;
+  --surface: #FFFFFF;
+  --surface-elevated: #F8FAFC;
+  --active-nav: #EEF2FF;
+  --hover: #EEF2FF;
+  --foreground: #0F172A;
+  --foreground-secondary: #475569;
+  --foreground-muted: #64748B;
+  --border: #E2E8F0;
+  --accent-foreground: #0F172A;
+  --chart-grid: #E2E8F0;
+  --foreground-cyan: #0E7490;
+  --foreground-indigo: #4F46E5;
+  --foreground-violet: #6D28D9;
+  --foreground-success: #047857;
+  --foreground-warning: #92400E;
+  --foreground-error: #BE123C;
+}
+
+@layer base {
+  body {
+    background-color: var(--color-midnight);
+    color: var(--color-text-primary);
+    font-family: var(--font-body);
+  }
+
+  ::selection {
+    background-color: var(--color-electric-indigo);
+    color: #F8FAFC;
+  }
+}
+
+html.theme-transitioning *,
+html.theme-transitioning *::before,
+html.theme-transitioning *::after {
+  transition-property: background-color, border-color, color, fill, stroke, box-shadow !important;
+  transition-duration: 180ms !important;
+  transition-timing-function: ease !important;
+}
+
+html[data-theme="light"] .text-electric-cyan,
+html[data-theme="light"] .text-neon-cyan {
+  color: var(--foreground-cyan);
+}
+
+html[data-theme="light"] .text-electric-indigo {
+  color: var(--foreground-indigo);
+}
+
+html[data-theme="light"] .text-violet {
+  color: var(--foreground-violet);
+}
+
+html[data-theme="light"] .text-success {
+  color: var(--foreground-success);
+}
+
+html[data-theme="light"] .text-warning {
+  color: var(--foreground-warning);
+}
+
+html[data-theme="light"] .text-error {
+  color: var(--foreground-error);
+}
+
+html[data-theme="light"] [class~="hover:bg-card-navy"]:hover,
+html[data-theme="light"] [class~="hover:bg-deep-navy"]:hover,
+html[data-theme="light"] [class~="hover:bg-elevated-navy"]:hover {
+  background-color: var(--hover);
+}
+
+html[data-theme="light"] [class~="from-hero-indigo"][class~="to-electric-indigo"].text-text-primary {
+  color: #F8FAFC;
+}
+
+html[data-theme="light"] .dashboard-hero {
+  color: #F8FAFC;
+  background-image: linear-gradient(to right, #3730A3, #6366F1);
+}
+
+html[data-theme="light"] .dashboard-hero .text-text-primary {
+  color: #F8FAFC;
+}
+
+html[data-theme="light"] .dashboard-hero .text-text-secondary {
+  color: #CBD5E1;
+}
+
+html[data-theme="light"] .dashboard-hero .text-neon-cyan {
+  color: #67E8F9;
+}
+
+html[data-theme="light"] .dashboard-hero button[class~="bg-elevated-navy/90"] {
+  color: #0F172A;
+}
+
+.app-content > div > header:first-child {
+  padding-right: 4.5rem;
+}
+
+.compact-tables table th,
+.compact-tables table td {
+  padding-block: 0.375rem;
+}
+
+/* Design Token Text Utilities matching Stitch HTML */
+.text-display-lg {
+  font-size: 36px;
+  line-height: 44px;
+  letter-spacing: -0.72px;
+  font-weight: 700;
+}
+
+.text-display-lg-mobile {
+  font-size: 28px;
+  line-height: 36px;
+  letter-spacing: -0.56px;
+  font-weight: 700;
+}
+
+.text-headline-lg {
+  font-size: 24px;
+  line-height: 32px;
+  letter-spacing: -0.36px;
+  font-weight: 600;
+}
+
+.text-headline-md {
+  font-size: 20px;
+  line-height: 28px;
+  letter-spacing: -0.2px;
+  font-weight: 600;
+}
+
+.text-title-md {
+  font-size: 16px;
+  line-height: 24px;
+  letter-spacing: 0px;
+  font-weight: 600;
+}
+
+.text-body-lg {
+  font-size: 16px;
+  line-height: 24px;
+  letter-spacing: 0px;
+  font-weight: 400;
+}
+
+.text-body-md {
+  font-size: 14px;
+  line-height: 22px;
+  letter-spacing: 0px;
+  font-weight: 400;
+}
+
+.text-label-lg {
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: 0px;
+  font-weight: 500;
+}
+
+.text-label-md {
+  font-size: 13px;
+  line-height: 18px;
+  letter-spacing: 0px;
+  font-weight: 500;
+}
+
+.text-label-sm {
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: 0.24px;
+  font-weight: 500;
+}
+
+.text-mono-sm {
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: 0px;
+  font-weight: 500;
+}
+
+.material-symbols-outlined {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+}
+
+.dotted-canvas {
+  background-image: radial-gradient(var(--border) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--sidebar);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--foreground-muted);
+}
