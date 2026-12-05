@@ -1,0 +1,8 @@
+{
+  "name": "LoopLess",
+  "description": "AI Automation Workspace — Stop repeating. Start automating.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

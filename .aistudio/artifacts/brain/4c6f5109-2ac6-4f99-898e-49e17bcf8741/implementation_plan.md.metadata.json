@@ -1,0 +1,6 @@
+{
+  "summary": "Implementation plan for replacing the DashboardView Recent Activity table with a chronological event feed of automation triggers, successes, and failures synced with live workspace runs, including status filters and click-to-inspect details.",
+  "updatedAt": "2026-12-04T14:37:58.572881430Z",
+  "requestFeedback": true,
+  "userFacing": true
+}

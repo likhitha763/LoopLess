@@ -1,0 +1,296 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LoopLess — Help &amp; Support</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="71bf70d6734127ec===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'midnight': '#0B1020',
+        'sidebar-navy': '#0D1528',
+        'deep-navy': '#111A2E',
+        'card-navy': '#171F35',
+        'elevated-navy': '#202B45',
+        'active-nav': '#252B55',
+        'hero-indigo': '#3730A3',
+        'electric-indigo': '#6366F1',
+        'violet': '#8B5CF6',
+        'electric-cyan': '#22D3EE',
+        'neon-cyan': '#67E8F9',
+        'text-primary': '#F8FAFC',
+        'text-secondary': '#94A3B8',
+        'text-muted': '#64748B',
+        'border-subtle': '#29344D',
+        'success': '#34D399',
+        'warning': '#FBBF24',
+        'error': '#FB7185',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '32px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.72px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.56px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.36px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.24px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+  </style>
+</head>
+<body class="bg-midnight text-text-primary font-body antialiased selection:bg-electric-indigo selection:text-text-primary">
+
+  <div class="min-h-screen flex bg-midnight text-text-primary">
+    <div id="sidebar-backdrop" class="fixed inset-0 bg-midnight/80 z-30 hidden lg:hidden" aria-hidden="true"></div>
+
+    <!-- Persistent Left Sidebar -->
+    <aside id="app-sidebar" aria-label="Primary Navigation" class="fixed inset-y-0 left-0 z-40 w-[250px] shrink-0 min-h-screen bg-sidebar-navy border-r border-border-subtle flex flex-col justify-between transform -translate-x-full transition-transform duration-surface-enter ease-surface-enter lg:static lg:translate-x-0">
+      <div class="flex flex-col">
+        <div class="h-[72px] px-gutter-md flex items-center justify-between border-b border-border-subtle">
+          <a href="../dashboard/Dashboard.html" class="flex items-center gap-3 rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neon-cyan">
+            <div class="w-9 h-9 rounded-md bg-gradient-to-br from-hero-indigo to-electric-indigo border border-electric-cyan/40 flex items-center justify-center shadow-[0_0_24px_rgba(99,102,241,0.20)]">
+              <span class="material-symbols-outlined text-[20px] text-neon-cyan" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">bolt</span>
+            </div>
+            <div class="flex flex-col">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-text-primary tracking-tight leading-none">LoopLess</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm tracking-wider uppercase text-electric-cyan mt-1 leading-none">AI AUTOMATION WORKSPACE</span>
+            </div>
+          </a>
+          <button id="close-sidebar-btn" type="button" aria-label="Close navigation" class="lg:hidden inline-flex items-center justify-center w-8 h-8 rounded text-text-secondary hover:bg-elevated-navy hover:text-text-primary">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <nav class="p-3 flex flex-col gap-5 overflow-y-auto" aria-label="Workspace sections">
+          <div class="flex flex-col gap-1">
+            <span data-design-text-token="label-sm" class="px-3 pb-1 font-label text-label-sm uppercase tracking-wider text-text-secondary">Workspace</span>
+            <a href="../dashboard/Dashboard.html" class="flex items-center gap-3 px-3 py-2 rounded border border-transparent text-text-secondary hover:bg-card-navy hover:text-text-primary transition-colors">
+              <span class="material-symbols-outlined text-[19px] text-text-secondary" aria-hidden="true">space_dashboard</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md">Dashboard</span>
+            </a>
+            <a href="../ai-assistant/AIAssistant.html" class="flex items-center gap-3 px-3 py-2 rounded border border-transparent text-text-secondary hover:bg-card-navy hover:text-text-primary transition-colors">
+              <span class="material-symbols-outlined text-[19px] text-text-secondary" aria-hidden="true">auto_awesome</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md">AI Assistant</span>
+            </a>
+            <a href="../my-automations/MyAutomations.html" class="flex items-center justify-between gap-2 px-3 py-2 rounded border border-transparent text-text-secondary hover:bg-card-navy hover:text-text-primary transition-colors">
+              <span class="flex items-center gap-3">
+                <span class="material-symbols-outlined text-[19px] text-text-secondary" aria-hidden="true">account_tree</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md">My Automations</span>
+              </span>
+              <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-hero-indigo text-text-primary font-label tabular-nums">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">24</span>
+              </span>
+            </a>
+            <a href="../templates/Templates.html" class="flex items-center gap-3 px-3 py-2 rounded border border-transparent text-text-secondary hover:bg-card-navy hover:text-text-primary transition-colors">
+              <span class="material-symbols-outlined text-[19px] text-text-secondary" aria-hidden="true">layers</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md">Templates</span>
+            </a>
+            <a href="../workflow-builder/WorkflowBuilder.html" class="flex items-center gap-3 px-3 py-2 rounded border border-transparent text-text-secondary hover:bg-card-navy hover:text-text-primary transition-colors">
+              <span class="material-symbols-outlined text-[19px] text-text-secondary" aria-hidden="true">hub</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md">Workflow Builder</span>
+            </a>
+            <a href="../data-cleaner/DataCleaner.html" class="flex items-center gap-3 px-3 py-2 rounded border border-transparent text-text-secondary hover:bg-card-navy hover:text-text-primary transition-colors">
+              <span class="material-symbols-outlined text-[19px] text-text-secondary" aria-hidden="true">cleaning_services</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md">Data Cleaner</span>
+            </a>
+            <a href="../message-studio/MessageStudio.html" class="flex items-center gap-3 px-3 py-2 rounded border border-transparent text-text-secondary hover:bg-card-navy hover:text-text-primary transition-colors">
+              <span class="material-symbols-outlined text-[19px] text-text-secondary" aria-hidden="true">forum</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md">Message Studio</span>
+            </a>
+          </div>
+
+          <div class="flex flex-col gap-1">
+            <span data-design-text-token="label-sm" class="px-3 pb-1 font-label text-label-sm uppercase tracking-wider text-text-secondary">Insights</span>
+            <a href="../execution-history/ExecutionHistory.html" class="flex items-center gap-3 px-3 py-2 rounded border border-transparent text-text-secondary hover:bg-card-navy hover:text-text-primary transition-colors">
+              <span class="material-symbols-outlined text-[19px] text-text-secondary" aria-hidden="true">history</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md">Execution History</span>
+            </a>
+            <a href="../analytics/Analytics.html" class="flex items-center gap-3 px-3 py-2 rounded border border-transparent text-text-secondary hover:bg-card-navy hover:text-text-primary transition-colors">
+              <span class="material-symbols-outlined text-[19px] text-text-secondary" aria-hidden="true">monitoring</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md">Analytics</span>
+            </a>
+          </div>
+
+          <div class="flex flex-col gap-1">
+            <span data-design-text-token="label-sm" class="px-3 pb-1 font-label text-label-sm uppercase tracking-wider text-text-secondary">Preferences</span>
+            <a href="../settings/Settings.html" class="flex items-center gap-3 px-3 py-2 rounded border border-transparent text-text-secondary hover:bg-card-navy hover:text-text-primary transition-colors">
+              <span class="material-symbols-outlined text-[19px] text-text-secondary" aria-hidden="true">settings</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md">Settings</span>
+            </a>
+            <a href="../help-support/HelpSupport.html" aria-current="page" class="flex items-center gap-3 px-3 py-2 rounded bg-active-nav border border-electric-indigo/40 text-neon-cyan shadow-[0_0_24px_rgba(34,211,238,0.10)]">
+              <span class="material-symbols-outlined text-[19px] text-electric-cyan" aria-hidden="true">help</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md">Help &amp; Support</span>
+            </a>
+          </div>
+        </nav>
+      </div>
+
+      <div class="p-3 border-t border-border-subtle">
+        <div class="flex items-center justify-between gap-2 p-2 rounded-md bg-deep-navy border border-border-subtle">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <div class="w-8 h-8 rounded-full bg-active-nav border border-electric-indigo/50 flex items-center justify-center shrink-0">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-neon-cyan">AM</span>
+            </div>
+            <div class="flex flex-col min-w-0">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-text-primary truncate">Alex Mercer</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-text-secondary truncate">Ops Lead · Pro</span>
+            </div>
+          </div>
+          <a href="../settings/Settings.html" aria-label="Account settings" class="inline-flex items-center justify-center w-8 h-8 rounded text-text-secondary hover:bg-elevated-navy hover:text-text-primary">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">more_vert</span>
+          </a>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Column -->
+    <div class="flex-1 min-w-0 flex flex-col">
+      <header class="h-[72px] shrink-0 bg-sidebar-navy border-b border-border-subtle px-5 lg:px-8 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3 min-w-0">
+          <button id="open-sidebar-btn" type="button" aria-label="Open navigation" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded bg-deep-navy border border-border-subtle text-text-secondary">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+          </button>
+          <div class="flex flex-col min-w-0">
+            <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-text-primary truncate">Help &amp; Support</h1>
+            <p data-design-text-token="label-sm" class="hidden md:block font-label text-label-sm text-text-secondary truncate">Find answers and get the most out of LoopLess.</p>
+          </div>
+        </div>
+        <div class="relative w-56 sm:w-72">
+          <span class="material-symbols-outlined text-[18px] text-text-secondary absolute left-3 top-1/2 -translate-y-1/2" aria-hidden="true">search</span>
+          <input type="search" placeholder="Search help articles..." class="w-full h-10 pl-9 pr-3 rounded bg-deep-navy border border-border-subtle text-body-md text-text-primary placeholder:text-text-secondary focus:border-electric-cyan focus:outline-none focus-visible:ring-2 focus-visible:ring-neon-cyan">
+        </div>
+      </header>
+
+      <main class="flex-1 p-5 sm:p-7 lg:p-8 flex flex-col gap-6 max-w-5xl w-full mx-auto">
+        <!-- Guide Categories -->
+        <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <div class="bg-card-navy border border-border-subtle rounded-lg p-5 flex flex-col gap-1.5">
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-text-primary">Getting Started</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-text-secondary">Create your first automation in under two minutes.</p>
+          </div>
+          <div class="bg-card-navy border border-border-subtle rounded-lg p-5 flex flex-col gap-1.5">
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-text-primary">Understanding AI Workflows</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-text-secondary">How natural language prompts become structured nodes.</p>
+          </div>
+          <div class="bg-card-navy border border-border-subtle rounded-lg p-5 flex flex-col gap-1.5">
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-text-primary">Uploading &amp; Cleaning CSVs</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-text-secondary">Deduplicate, trim, and export clean spreadsheets safely.</p>
+          </div>
+        </section>
+
+        <!-- FAQ Accordion -->
+        <section class="bg-card-navy border border-border-subtle rounded-lg p-6 flex flex-col gap-3">
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-text-primary">Frequently Asked Questions</h2>
+          <div class="divide-y divide-border-subtle">
+            <details class="py-3 group" open>
+              <summary class="cursor-pointer font-label text-label-lg text-text-primary flex items-center justify-between">How does LoopLess work?<span class="material-symbols-outlined text-[18px] text-electric-cyan">expand_more</span></summary>
+              <p class="mt-2 font-body text-body-md text-text-secondary">Describe a repetitive task in plain language. LoopLess parses it into structured workflow nodes that you can review, customize, and approve before execution.</p>
+            </details>
+            <details class="py-3">
+              <summary class="cursor-pointer font-label text-label-lg text-text-primary flex items-center justify-between">Which file formats are supported?<span class="material-symbols-outlined text-[18px] text-electric-cyan">expand_more</span></summary>
+              <p class="mt-2 font-body text-body-md text-text-secondary">CSV, TSV, JSON, and plain text exports are supported across Data Cleaner and Message Studio.</p>
+            </details>
+            <details class="py-3">
+              <summary class="cursor-pointer font-label text-label-lg text-text-primary flex items-center justify-between">Can I edit an AI-generated workflow?<span class="material-symbols-outlined text-[18px] text-electric-cyan">expand_more</span></summary>
+              <p class="mt-2 font-body text-body-md text-text-secondary">Yes. Click Edit Workflow on any AI plan to open it in the visual Workflow Builder and adjust nodes, fields, or outputs.</p>
+            </details>
+          </div>
+        </section>
+
+        <!-- Support Card -->
+        <section class="bg-card-navy border border-electric-indigo/40 rounded-lg p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="flex flex-col gap-1">
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-text-primary">Still need help?</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-text-secondary">Send us feedback or report an issue.</p>
+          </div>
+          <button id="contact-support-btn" type="button" class="px-5 py-2.5 rounded bg-gradient-to-r from-hero-indigo to-electric-indigo font-label text-label-md text-text-primary shrink-0">Contact Support</button>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast-container" aria-live="polite" class="fixed bottom-5 right-5 z-50 hidden">
+    <div class="flex items-center gap-3 px-4 py-3 rounded-md bg-elevated-navy border border-electric-cyan shadow-[0_0_24px_rgba(34,211,238,0.16)]">
+      <span class="material-symbols-outlined text-[20px] text-electric-cyan" aria-hidden="true">check_circle</span>
+      <span id="toast-message" data-design-text-token="label-md" class="font-label text-label-md text-text-primary">Support</span>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const sidebar = document.getElementById('app-sidebar');
+      const backdrop = document.getElementById('sidebar-backdrop');
+      document.getElementById('open-sidebar-btn')?.addEventListener('click', () => { sidebar?.classList.remove('-translate-x-full'); backdrop?.classList.remove('hidden'); });
+      document.getElementById('close-sidebar-btn')?.addEventListener('click', () => { sidebar?.classList.add('-translate-x-full'); backdrop?.classList.add('hidden'); });
+      backdrop?.addEventListener('click', () => { sidebar?.classList.add('-translate-x-full'); backdrop?.classList.add('hidden'); });
+
+      const toastEl = document.getElementById('toast-container');
+      const toastMsg = document.getElementById('toast-message');
+      let t = null;
+      document.getElementById('contact-support-btn')?.addEventListener('click', () => {
+        if (!toastEl || !toastMsg) return;
+        toastMsg.textContent = 'Support ticket form opened for alex@loopless.ai.';
+        toastEl.classList.remove('hidden');
+        clearTimeout(t);
+        t = setTimeout(() => toastEl.classList.add('hidden'), 3000);
+      });
+    })();
+  </script>
+
+
+</body></html>

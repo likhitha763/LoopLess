@@ -1,0 +1,913 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LoopLess — AI Assistant</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="71bf70d6734127ec===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'midnight': '#0B1020',
+        'sidebar-navy': '#0D1528',
+        'deep-navy': '#111A2E',
+        'card-navy': '#171F35',
+        'elevated-navy': '#202B45',
+        'active-nav': '#252B55',
+        'hero-indigo': '#3730A3',
+        'electric-indigo': '#6366F1',
+        'violet': '#8B5CF6',
+        'electric-cyan': '#22D3EE',
+        'neon-cyan': '#67E8F9',
+        'text-primary': '#F8FAFC',
+        'text-secondary': '#94A3B8',
+        'text-muted': '#64748B',
+        'border-subtle': '#29344D',
+        'success': '#34D399',
+        'warning': '#FBBF24',
+        'error': '#FB7185',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '32px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.72px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.56px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.36px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.24px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+  </style>
+</head>
+<body class="bg-midnight text-text-primary font-body antialiased selection:bg-electric-indigo selection:text-text-primary">
+
+  <div class="min-h-screen flex bg-midnight text-text-primary">
+    <div id="sidebar-backdrop" class="fixed inset-0 bg-midnight/80 z-30 hidden lg:hidden" aria-hidden="true"></div>
+
+    <!-- Persistent Left Sidebar -->
+    <aside id="app-sidebar" aria-label="Primary Navigation" class="fixed inset-y-0 left-0 z-40 w-[250px] shrink-0 min-h-screen bg-sidebar-navy border-r border-border-subtle flex flex-col justify-between transform -translate-x-full transition-transform duration-surface-enter ease-surface-enter lg:static lg:translate-x-0">
+      <div class="flex flex-col">
+        <div class="h-[72px] px-gutter-md flex items-center justify-between border-b border-border-subtle">
+          <a href="../dashboard/Dashboard.html" class="flex items-center gap-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neon-cyan rounded">
+            <div class="w-9 h-9 rounded-md bg-gradient-to-br from-hero-indigo to-electric-indigo border border-electric-cyan/40 flex items-center justify-center shadow-[0_0_24px_rgba(99,102,241,0.20)]">
+              <span class="material-symbols-outlined text-[20px] text-neon-cyan" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">bolt</span>
+            </div>
+            <div class="flex flex-col">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-text-primary tracking-tight leading-none">LoopLess</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm tracking-wider uppercase text-electric-cyan mt-1 leading-none">AI AUTOMATION WORKSPACE</span>
+            </div>
+          </a>
+          <button id="close-sidebar-btn" type="button" aria-label="Close navigation" class="lg:hidden inline-flex items-center justify-center w-8 h-8 rounded text-text-secondary hover:bg-elevated-navy hover:text-text-primary">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <nav class="p-3 flex flex-col gap-5 overflow-y-auto" aria-label="Workspace sections">
+          <div class="flex flex-col gap-1">
+            <span data-design-text-token="label-sm" class="px-3 pb-1 font-label text-label-sm uppercase tracking-wider text-text-secondary">Workspace</span>
+            <a href="../dashboard/Dashboard.html" class="flex items-center gap-3 px-3 py-2 rounded border border-transparent text-text-secondary hover:bg-card-navy hover:text-text-primary transition-colors">
+              <span class="material-symbols-outlined text-[19px] text-text-secondary" aria-hidden="true">space_dashboard</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md">Dashboard</span>
+            </a>
+            <a href="../ai-assistant/AIAssistant.html" aria-current="page" class="flex items-center gap-3 px-3 py-2 rounded bg-active-nav border border-electric-indigo/40 text-neon-cyan shadow-[0_0_24px_rgba(34,211,238,0.10)]">
+              <span class="material-symbols-outlined text-[19px] text-electric-cyan" aria-hidden="true">auto_awesome</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md">AI Assistant</span>
+            </a>
+            <a href="../my-automations/MyAutomations.html" class="flex items-center justify-between gap-2 px-3 py-2 rounded border border-transparent text-text-secondary hover:bg-card-navy hover:text-text-primary transition-colors">
+              <span class="flex items-center gap-3">
+                <span class="material-symbols-outlined text-[19px] text-text-secondary" aria-hidden="true">account_tree</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md">My Automations</span>
+              </span>
+              <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-hero-indigo text-text-primary font-label tabular-nums">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">24</span>
+              </span>
+            </a>
+            <a href="../templates/Templates.html" class="flex items-center gap-3 px-3 py-2 rounded border border-transparent text-text-secondary hover:bg-card-navy hover:text-text-primary transition-colors">
+              <span class="material-symbols-outlined text-[19px] text-text-secondary" aria-hidden="true">layers</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md">Templates</span>
+            </a>
+            <a href="../workflow-builder/WorkflowBuilder.html" class="flex items-center gap-3 px-3 py-2 rounded border border-transparent text-text-secondary hover:bg-card-navy hover:text-text-primary transition-colors">
+              <span class="material-symbols-outlined text-[19px] text-text-secondary" aria-hidden="true">hub</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md">Workflow Builder</span>
+            </a>
+            <a href="../data-cleaner/DataCleaner.html" class="flex items-center gap-3 px-3 py-2 rounded border border-transparent text-text-secondary hover:bg-card-navy hover:text-text-primary transition-colors">
+              <span class="material-symbols-outlined text-[19px] text-text-secondary" aria-hidden="true">cleaning_services</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md">Data Cleaner</span>
+            </a>
+            <a href="../message-studio/MessageStudio.html" class="flex items-center gap-3 px-3 py-2 rounded border border-transparent text-text-secondary hover:bg-card-navy hover:text-text-primary transition-colors">
+              <span class="material-symbols-outlined text-[19px] text-text-secondary" aria-hidden="true">forum</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md">Message Studio</span>
+            </a>
+          </div>
+
+          <div class="flex flex-col gap-1">
+            <span data-design-text-token="label-sm" class="px-3 pb-1 font-label text-label-sm uppercase tracking-wider text-text-secondary">Insights</span>
+            <a href="../execution-history/ExecutionHistory.html" class="flex items-center gap-3 px-3 py-2 rounded border border-transparent text-text-secondary hover:bg-card-navy hover:text-text-primary transition-colors">
+              <span class="material-symbols-outlined text-[19px] text-text-secondary" aria-hidden="true">history</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md">Execution History</span>
+            </a>
+            <a href="../analytics/Analytics.html" class="flex items-center gap-3 px-3 py-2 rounded border border-transparent text-text-secondary hover:bg-card-navy hover:text-text-primary transition-colors">
+              <span class="material-symbols-outlined text-[19px] text-text-secondary" aria-hidden="true">monitoring</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md">Analytics</span>
+            </a>
+          </div>
+
+          <div class="flex flex-col gap-1">
+            <span data-design-text-token="label-sm" class="px-3 pb-1 font-label text-label-sm uppercase tracking-wider text-text-secondary">Preferences</span>
+            <a href="../settings/Settings.html" class="flex items-center gap-3 px-3 py-2 rounded border border-transparent text-text-secondary hover:bg-card-navy hover:text-text-primary transition-colors">
+              <span class="material-symbols-outlined text-[19px] text-text-secondary" aria-hidden="true">settings</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md">Settings</span>
+            </a>
+            <a href="../help-support/HelpSupport.html" class="flex items-center gap-3 px-3 py-2 rounded border border-transparent text-text-secondary hover:bg-card-navy hover:text-text-primary transition-colors">
+              <span class="material-symbols-outlined text-[19px] text-text-secondary" aria-hidden="true">help</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md">Help &amp; Support</span>
+            </a>
+          </div>
+        </nav>
+      </div>
+
+      <div class="p-3 border-t border-border-subtle">
+        <div class="flex items-center justify-between gap-2 p-2 rounded-md bg-deep-navy border border-border-subtle">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <div class="w-8 h-8 rounded-full bg-active-nav border border-electric-indigo/50 flex items-center justify-center shrink-0">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-neon-cyan">AM</span>
+            </div>
+            <div class="flex flex-col min-w-0">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-text-primary truncate">Alex Mercer</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-text-secondary truncate">Ops Lead · Pro</span>
+            </div>
+          </div>
+          <a href="../settings/Settings.html" aria-label="Account settings" class="inline-flex items-center justify-center w-8 h-8 rounded text-text-secondary hover:bg-elevated-navy hover:text-text-primary">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">more_vert</span>
+          </a>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Column -->
+    <div class="flex-1 min-w-0 flex flex-col">
+      <header class="h-[72px] shrink-0 bg-sidebar-navy border-b border-border-subtle px-5 lg:px-8 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3 min-w-0">
+          <button id="open-sidebar-btn" type="button" aria-label="Open navigation" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded bg-deep-navy border border-border-subtle text-text-secondary hover:bg-elevated-navy hover:text-text-primary">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+          </button>
+          <div class="flex flex-col min-w-0">
+            <div class="flex items-center gap-2">
+              <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-text-primary truncate">AI Assistant</h1>
+              <span class="hidden sm:inline-flex items-center gap-1.5 font-label text-label-sm text-text-secondary">
+                <span aria-hidden="true">/</span>
+                <span>Natural Language Builder</span>
+              </span>
+            </div>
+            <p data-design-text-token="label-sm" class="hidden md:block font-label text-label-sm text-text-secondary truncate">Tell LoopLess what you want to automate.</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2.5 shrink-0">
+          <span data-component-id="badge-ai" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-1.5 h-10 px-3 rounded-full bg-active-nav border border-border-subtle text-neon-cyan shadow-[0_0_24px_rgba(34,211,238,0.16)]">
+            <span class="w-2 h-2 rounded-full bg-electric-cyan" aria-hidden="true"></span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">AI Assistant Online</span>
+          </span>
+          <button id="toggle-empty-btn" type="button" class="hidden sm:inline-flex items-center gap-1.5 h-10 px-3 rounded bg-deep-navy border border-border-subtle font-label text-label-md text-text-secondary hover:bg-elevated-navy hover:text-text-primary transition-colors">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">refresh</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md">New Chat</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="flex-1 p-5 sm:p-7 lg:p-10 flex flex-col justify-between gap-8 max-w-6xl w-full mx-auto">
+
+        <!-- Empty State (Toggleable) -->
+        <section id="ai-empty-state" class="hidden flex-col items-center text-center gap-6 py-10">
+          <div class="w-16 h-16 rounded-2xl bg-active-nav border border-electric-cyan/40 flex items-center justify-center shadow-[0_0_24px_rgba(34,211,238,0.22)]">
+            <span class="material-symbols-outlined text-[32px] text-neon-cyan" aria-hidden="true">auto_awesome</span>
+          </div>
+          <div class="flex flex-col gap-2 max-w-lg">
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-text-primary">What can I help you automate?</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-text-secondary">Describe your repetitive work. I&#39;ll break it into simple actions and create a structured workflow plan.</p>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 w-full max-w-3xl text-left">
+            <button type="button" data-prompt="Clean my spreadsheet and remove duplicates." class="suggested-prompt bg-card-navy border border-border-subtle rounded-lg p-4 hover:bg-elevated-navy hover:border-electric-cyan transition-colors">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-text-primary">Clean my spreadsheet and remove duplicates.</span>
+            </button>
+            <button type="button" data-prompt="Generate personalized reminder messages." class="suggested-prompt bg-card-navy border border-border-subtle rounded-lg p-4 hover:bg-elevated-navy hover:border-electric-cyan transition-colors">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-text-primary">Generate personalized reminder messages.</span>
+            </button>
+            <button type="button" data-prompt="Organize records and identify missing information." class="suggested-prompt bg-card-navy border border-border-subtle rounded-lg p-4 hover:bg-elevated-navy hover:border-electric-cyan transition-colors">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-text-primary">Organize records and identify missing information.</span>
+            </button>
+            <button type="button" data-prompt="Create a weekly productivity report." class="suggested-prompt bg-card-navy border border-border-subtle rounded-lg p-4 hover:bg-elevated-navy hover:border-electric-cyan transition-colors">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-text-primary">Create a weekly productivity report.</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Active AI Conversation Workspace -->
+        <section id="ai-chat-thread" class="flex flex-col gap-7">
+
+          <!-- User Message (Right Aligned, Indigo-tinted with User Avatar & Compact Attachment Preview) -->
+          <div class="flex items-start justify-end gap-3.5">
+            <div class="max-w-2xl flex flex-col items-end gap-2">
+              <div class="flex items-center gap-2">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-text-secondary tabular-nums">Today, 09:42</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-text-primary">Alex Mercer</span>
+              </div>
+              <div class="bg-active-nav border border-electric-indigo/50 rounded-xl rounded-tr-sm px-5 py-4 shadow-[0_0_24px_rgba(99,102,241,0.12)] flex flex-col gap-3">
+                <p data-design-text-token="body-md" class="font-body text-body-md text-text-primary leading-relaxed">
+                  Clean my uploaded student registration CSV, remove duplicate records, find missing email addresses, and draft personalized reminders.
+                </p>
+                <!-- Compact File Attachment Preview -->
+                <div class="inline-flex items-center gap-2.5 self-start px-3 py-1.5 rounded-md bg-deep-navy border border-border-subtle">
+                  <span class="material-symbols-outlined text-[16px] text-electric-cyan" aria-hidden="true">description</span>
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-text-primary">student_roster_fall.csv</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-text-secondary tabular-nums">420 rows · 48 KB</span>
+                </div>
+              </div>
+            </div>
+            <div class="w-9 h-9 rounded-full bg-active-nav border border-electric-indigo/60 flex items-center justify-center shrink-0 mt-6">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-neon-cyan">AM</span>
+            </div>
+          </div>
+
+          <!-- AI Response & Main Focus: Structured Workflow Plan Card (Left Aligned) -->
+          <div class="flex items-start gap-3.5">
+            <div class="w-10 h-10 rounded-xl bg-deep-navy border border-electric-cyan/50 flex items-center justify-center shrink-0 mt-6 shadow-[0_0_24px_rgba(34,211,238,0.18)]">
+              <span class="material-symbols-outlined text-[20px] text-electric-cyan" aria-hidden="true">auto_awesome</span>
+            </div>
+
+            <div class="flex-1 min-w-0 flex flex-col gap-2">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-2">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-neon-cyan">LoopLess AI</span>
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-text-secondary tabular-nums">Today, 09:42 · 1.2s</span>
+                </div>
+                <!-- Interactive State Preview Switcher (for testing Plan Ready / Running / Completed) -->
+                <div class="inline-flex items-center gap-1 p-1 rounded-md bg-deep-navy border border-border-subtle" role="group" aria-label="Workflow state preview">
+                  <button type="button" data-state-target="ready" class="state-switch-btn px-2.5 py-1 rounded text-label-sm font-label bg-active-nav text-neon-cyan transition-colors">Plan Ready</button>
+                  <button type="button" data-state-target="running" class="state-switch-btn px-2.5 py-1 rounded text-label-sm font-label text-text-secondary hover:text-text-primary transition-colors">Running</button>
+                  <button type="button" data-state-target="completed" class="state-switch-btn px-2.5 py-1 rounded text-label-sm font-label text-text-secondary hover:text-text-primary transition-colors">Completed</button>
+                </div>
+              </div>
+
+              <!-- Primary Visual Focus: AI-Generated Workflow Plan Card -->
+              <div id="workflow-plan-card" class="bg-card-navy border border-electric-cyan/35 rounded-xl p-6 sm:p-7 shadow-[0_0_24px_rgba(34,211,238,0.08)] flex flex-col gap-6">
+
+                <!-- Plan Card Header -->
+                <div class="flex flex-wrap items-start justify-between gap-4 pb-5 border-b border-border-subtle">
+                  <div class="flex flex-col gap-1.5">
+                    <div class="flex items-center gap-2">
+                      <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-wider text-electric-cyan">AI-Generated Workflow Plan</span>
+                    </div>
+                    <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-text-primary">Student Registration Cleanup &amp; Reminder Pipeline</h2>
+                  </div>
+
+                  <!-- Dynamic Workflow State Badge -->
+                  <div class="shrink-0">
+                    <!-- State 1: Plan Ready -->
+                    <span id="status-badge-ready" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-active-nav border border-electric-cyan/40 text-neon-cyan shadow-[0_0_24px_rgba(34,211,238,0.14)]">
+                      <span class="w-2 h-2 rounded-full bg-electric-cyan" aria-hidden="true"></span>
+                      <span data-design-text-token="label-sm" class="font-label text-label-sm">Plan Ready</span>
+                    </span>
+                    <!-- State 2: Running -->
+                    <span id="status-badge-running" class="hidden inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-active-nav border border-electric-indigo/60 text-neon-cyan shadow-[0_0_24px_rgba(99,102,241,0.20)]">
+                      <span class="w-2 h-2 rounded-full bg-neon-cyan animate-pulse" aria-hidden="true"></span>
+                      <span data-design-text-token="label-sm" class="font-label text-label-sm">Running</span>
+                    </span>
+                    <!-- State 3: Completed -->
+                    <span id="status-badge-completed" class="hidden inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-deep-navy border border-success/50 text-success">
+                      <span class="material-symbols-outlined text-[16px]" aria-hidden="true">check_circle</span>
+                      <span data-design-text-token="label-sm" class="font-label text-label-sm">Completed</span>
+                    </span>
+                  </div>
+                </div>
+
+                <!-- 4-Part Plan Specification Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div class="bg-deep-navy border border-border-subtle rounded-lg p-4 flex flex-col gap-1.5">
+                    <div class="flex items-center gap-2">
+                      <span class="material-symbols-outlined text-[16px] text-electric-cyan" aria-hidden="true">psychology</span>
+                      <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-wider text-electric-cyan">Understanding your request</span>
+                    </div>
+                    <p data-design-text-token="body-md" class="font-body text-body-md text-text-secondary">Deduplicate student registration records, audit missing email addresses, and draft individualized follow-up reminders for review.</p>
+                  </div>
+
+                  <div class="bg-deep-navy border border-border-subtle rounded-lg p-4 flex flex-col gap-1.5">
+                    <div class="flex items-center gap-2">
+                      <span class="material-symbols-outlined text-[16px] text-electric-cyan" aria-hidden="true">upload_file</span>
+                      <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-wider text-electric-cyan">Required input files</span>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2 mt-0.5">
+                      <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-card-navy border border-border-subtle font-mono text-mono-sm text-text-primary">
+                        <span class="material-symbols-outlined text-[14px] text-electric-cyan" aria-hidden="true">table_chart</span>
+                        student_roster_fall.csv
+                      </span>
+                      <span data-design-text-token="label-sm" class="font-label text-label-sm text-text-secondary">Columns: name, student_id, email, status</span>
+                    </div>
+                  </div>
+
+                  <div class="bg-deep-navy border border-border-subtle rounded-lg p-4 flex flex-col gap-1.5">
+                    <div class="flex items-center gap-2">
+                      <span class="material-symbols-outlined text-[16px] text-electric-cyan" aria-hidden="true">output</span>
+                      <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-wider text-electric-cyan">Expected outputs</span>
+                    </div>
+                    <p data-design-text-token="body-md" class="font-body text-body-md text-text-secondary">Cleaned CSV dataset, missing-email exception report, and 18 personalized reminder drafts queued for approval.</p>
+                  </div>
+
+                  <div class="bg-deep-navy border border-border-subtle rounded-lg p-4 flex flex-col gap-1.5">
+                    <div class="flex items-center gap-2">
+                      <span class="material-symbols-outlined text-[16px] text-electric-cyan" aria-hidden="true">schedule</span>
+                      <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-wider text-electric-cyan">Estimated processing time</span>
+                    </div>
+                    <p data-design-text-token="body-md" class="font-body text-body-md text-text-secondary tabular-nums">~2.4s for 420 records · Human-in-the-loop approval required before sending.</p>
+                  </div>
+                </div>
+
+                <!-- State 2 Panel: Running Progress Bar (Visible ONLY during Running) -->
+                <div id="execution-running-panel" class="hidden bg-deep-navy border border-electric-cyan/40 rounded-lg p-4 flex flex-col gap-3">
+                  <div class="flex items-center justify-between gap-2">
+                    <div class="flex items-center gap-2">
+                      <span class="material-symbols-outlined text-[18px] text-electric-cyan animate-spin" aria-hidden="true">progress_activity</span>
+                      <span id="running-step-label" data-design-text-token="label-md" class="font-label text-label-md text-text-primary">Running Step 3 of 5 · Scanning for missing email addresses...</span>
+                    </div>
+                    <span id="running-percent" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-neon-cyan tabular-nums">60%</span>
+                  </div>
+                  <div class="w-full h-2 rounded-full bg-card-navy border border-border-subtle overflow-hidden">
+                    <div id="running-progress-bar" class="h-full rounded-full bg-gradient-to-r from-electric-indigo to-electric-cyan transition-all duration-300" style="width: 60%;"></div>
+                  </div>
+                </div>
+
+                <!-- State 3 Panel: Completed Results Summary (Visible ONLY after Completed) -->
+                <div id="execution-completed-panel" class="hidden bg-deep-navy border border-success/40 rounded-lg p-5 flex flex-col gap-3">
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div class="flex items-center gap-2">
+                      <span class="material-symbols-outlined text-[20px] text-success" aria-hidden="true">task_alt</span>
+                      <span data-design-text-token="title-md" class="font-title text-title-md text-text-primary">Results Summary</span>
+                    </div>
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-success tabular-nums">420 rows · 2.3s</span>
+                  </div>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-text-secondary">
+                    Successfully deduplicated <span class="text-text-primary font-medium">student_roster_fall.csv</span>: removed 19 duplicate entries, flagged 7 records missing email addresses, and generated 18 personalized reminder drafts.
+                  </p>
+                  <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
+                    <div class="px-3 py-2.5 rounded-md bg-card-navy border border-border-subtle flex items-center justify-between">
+                      <span data-design-text-token="label-sm" class="font-label text-label-sm text-text-secondary">Duplicates Removed</span>
+                      <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-success tabular-nums">19</span>
+                    </div>
+                    <div class="px-3 py-2.5 rounded-md bg-card-navy border border-border-subtle flex items-center justify-between">
+                      <span data-design-text-token="label-sm" class="font-label text-label-sm text-text-secondary">Missing Emails</span>
+                      <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-warning tabular-nums">7</span>
+                    </div>
+                    <div class="px-3 py-2.5 rounded-md bg-card-navy border border-border-subtle flex items-center justify-between">
+                      <span data-design-text-token="label-sm" class="font-label text-label-sm text-text-secondary">Drafts Created</span>
+                      <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-neon-cyan tabular-nums">18</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Proposed Workflow Steps: Numbered Vertical Timeline with Icons & Connecting Lines -->
+                <div class="flex flex-col gap-3">
+                  <div class="flex items-center justify-between">
+                    <span data-design-text-token="label-md" class="font-label text-label-md text-text-primary">Proposed workflow steps</span>
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-text-secondary tabular-nums">5 steps</span>
+                  </div>
+
+                  <ol id="workflow-timeline" class="flex flex-col">
+                    <!-- Step 1 -->
+                    <li class="timeline-step flex gap-4" data-step="1">
+                      <div class="flex flex-col items-center">
+                        <div class="step-node w-9 h-9 rounded-full bg-deep-navy border border-electric-cyan/60 flex items-center justify-center shrink-0">
+                          <span class="step-icon material-symbols-outlined text-[18px] text-electric-cyan" aria-hidden="true">table_view</span>
+                        </div>
+                        <div class="step-line w-px flex-1 min-h-[24px] bg-border-subtle my-1"></div>
+                      </div>
+                      <div class="flex-1 pb-5 flex flex-wrap items-start justify-between gap-2 pt-1">
+                        <div class="flex flex-col gap-0.5">
+                          <div class="flex items-center gap-2">
+                            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-electric-cyan">01</span>
+                            <span data-design-text-token="label-lg" class="font-label text-label-lg text-text-primary">Read uploaded CSV</span>
+                          </div>
+                          <p data-design-text-token="body-md" class="font-body text-body-md text-text-secondary">Parse 420 student rows and validate schema headers.</p>
+                        </div>
+                        <span class="step-status px-2.5 py-1 rounded-full bg-deep-navy border border-border-subtle font-label text-label-sm text-text-secondary">Pending</span>
+                      </div>
+                    </li>
+
+                    <!-- Step 2 -->
+                    <li class="timeline-step flex gap-4" data-step="2">
+                      <div class="flex flex-col items-center">
+                        <div class="step-node w-9 h-9 rounded-full bg-deep-navy border border-electric-cyan/60 flex items-center justify-center shrink-0">
+                          <span class="step-icon material-symbols-outlined text-[18px] text-electric-cyan" aria-hidden="true">filter_alt</span>
+                        </div>
+                        <div class="step-line w-px flex-1 min-h-[24px] bg-border-subtle my-1"></div>
+                      </div>
+                      <div class="flex-1 pb-5 flex flex-wrap items-start justify-between gap-2 pt-1">
+                        <div class="flex flex-col gap-0.5">
+                          <div class="flex items-center gap-2">
+                            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-electric-cyan">02</span>
+                            <span data-design-text-token="label-lg" class="font-label text-label-lg text-text-primary">Remove duplicate records</span>
+                          </div>
+                          <p data-design-text-token="body-md" class="font-body text-body-md text-text-secondary">Match on normalized student_id and full name to merge duplicates.</p>
+                        </div>
+                        <span class="step-status px-2.5 py-1 rounded-full bg-deep-navy border border-border-subtle font-label text-label-sm text-text-secondary">Pending</span>
+                      </div>
+                    </li>
+
+                    <!-- Step 3 -->
+                    <li class="timeline-step flex gap-4" data-step="3">
+                      <div class="flex flex-col items-center">
+                        <div class="step-node w-9 h-9 rounded-full bg-deep-navy border border-electric-cyan/60 flex items-center justify-center shrink-0">
+                          <span class="step-icon material-symbols-outlined text-[18px] text-electric-cyan" aria-hidden="true">mark_email_unread</span>
+                        </div>
+                        <div class="step-line w-px flex-1 min-h-[24px] bg-border-subtle my-1"></div>
+                      </div>
+                      <div class="flex-1 pb-5 flex flex-wrap items-start justify-between gap-2 pt-1">
+                        <div class="flex flex-col gap-0.5">
+                          <div class="flex items-center gap-2">
+                            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-electric-cyan">03</span>
+                            <span data-design-text-token="label-lg" class="font-label text-label-lg text-text-primary">Identify missing email addresses</span>
+                          </div>
+                          <p data-design-text-token="body-md" class="font-body text-body-md text-text-secondary">Flag empty or malformed email fields into an exception list.</p>
+                        </div>
+                        <span class="step-status px-2.5 py-1 rounded-full bg-deep-navy border border-border-subtle font-label text-label-sm text-text-secondary">Pending</span>
+                      </div>
+                    </li>
+
+                    <!-- Step 4 -->
+                    <li class="timeline-step flex gap-4" data-step="4">
+                      <div class="flex flex-col items-center">
+                        <div class="step-node w-9 h-9 rounded-full bg-deep-navy border border-electric-cyan/60 flex items-center justify-center shrink-0">
+                          <span class="step-icon material-symbols-outlined text-[18px] text-electric-cyan" aria-hidden="true">auto_awesome</span>
+                        </div>
+                        <div class="step-line w-px flex-1 min-h-[24px] bg-border-subtle my-1"></div>
+                      </div>
+                      <div class="flex-1 pb-5 flex flex-wrap items-start justify-between gap-2 pt-1">
+                        <div class="flex flex-col gap-0.5">
+                          <div class="flex items-center gap-2">
+                            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-electric-cyan">04</span>
+                            <span data-design-text-token="label-lg" class="font-label text-label-lg text-text-primary">Generate personalized reminders</span>
+                          </div>
+                          <p data-design-text-token="body-md" class="font-body text-body-md text-text-secondary">Draft tailored registration follow-ups for incomplete profiles.</p>
+                        </div>
+                        <span class="step-status px-2.5 py-1 rounded-full bg-deep-navy border border-border-subtle font-label text-label-sm text-text-secondary">Pending</span>
+                      </div>
+                    </li>
+
+                    <!-- Step 5 -->
+                    <li class="timeline-step flex gap-4" data-step="5">
+                      <div class="flex flex-col items-center">
+                        <div class="step-node w-9 h-9 rounded-full bg-deep-navy border border-electric-cyan/60 flex items-center justify-center shrink-0">
+                          <span class="step-icon material-symbols-outlined text-[18px] text-electric-cyan" aria-hidden="true">download_done</span>
+                        </div>
+                      </div>
+                      <div class="flex-1 flex flex-wrap items-start justify-between gap-2 pt-1">
+                        <div class="flex flex-col gap-0.5">
+                          <div class="flex items-center gap-2">
+                            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-electric-cyan">05</span>
+                            <span data-design-text-token="label-lg" class="font-label text-label-lg text-text-primary">Package clean outputs</span>
+                          </div>
+                          <p data-design-text-token="body-md" class="font-body text-body-md text-text-secondary">Prepare cleaned CSV, exception report, and reminder drafts for export.</p>
+                        </div>
+                        <span class="step-status px-2.5 py-1 rounded-full bg-deep-navy border border-border-subtle font-label text-label-sm text-text-secondary">Pending</span>
+                      </div>
+                    </li>
+                  </ol>
+                </div>
+
+                <!-- Action Rows (Strictly Mutually Exclusive per Workflow State) -->
+                <!-- State 1 Actions: Plan Ready -->
+                <div id="actions-ready" class="flex flex-wrap items-center gap-3 pt-4 border-t border-border-subtle">
+                  <button id="approve-execute-btn" type="button" class="inline-flex items-center gap-2 px-4 py-2.5 rounded bg-gradient-to-r from-hero-indigo to-electric-indigo text-text-primary hover:shadow-[0_0_24px_rgba(99,102,241,0.35)] transition-all">
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">play_arrow</span>
+                    <span data-design-text-token="label-md" class="font-label text-label-md">Approve &amp; Execute</span>
+                  </button>
+                  <a href="../workflow-builder/WorkflowBuilder.html" class="inline-flex items-center gap-2 px-4 py-2.5 rounded bg-elevated-navy border border-border-subtle text-text-primary hover:border-electric-cyan transition-colors">
+                    <span class="material-symbols-outlined text-[18px] text-text-secondary" aria-hidden="true">tune</span>
+                    <span data-design-text-token="label-md" class="font-label text-label-md">Edit Workflow</span>
+                  </a>
+                  <button type="button" class="save-automation-trigger inline-flex items-center gap-2 px-4 py-2.5 rounded bg-elevated-navy border border-border-subtle text-text-primary hover:border-electric-indigo transition-colors">
+                    <span class="material-symbols-outlined text-[18px] text-text-secondary" aria-hidden="true">bookmark_add</span>
+                    <span data-design-text-token="label-md" class="font-label text-label-md">Save as Automation</span>
+                  </button>
+                  <button id="regenerate-plan-btn" type="button" class="inline-flex items-center gap-2 px-3 py-2.5 rounded bg-transparent text-text-secondary hover:bg-elevated-navy hover:text-text-primary transition-colors ml-auto">
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">refresh</span>
+                    <span data-design-text-token="label-md" class="font-label text-label-md">Regenerate Plan</span>
+                  </button>
+                </div>
+
+                <!-- State 2 Actions: Running -->
+                <div id="actions-running" class="hidden flex-wrap items-center justify-between gap-3 pt-4 border-t border-border-subtle">
+                  <div class="inline-flex items-center gap-2 px-4 py-2.5 rounded bg-deep-navy border border-electric-cyan/40 text-neon-cyan">
+                    <span class="material-symbols-outlined text-[18px] animate-spin" aria-hidden="true">sync</span>
+                    <span data-design-text-token="label-md" class="font-label text-label-md">Executing Workflow...</span>
+                  </div>
+                  <button id="cancel-run-btn" type="button" class="inline-flex items-center gap-2 px-4 py-2.5 rounded bg-elevated-navy border border-border-subtle text-text-primary hover:border-error transition-colors">
+                    <span class="material-symbols-outlined text-[18px] text-error" aria-hidden="true">stop_circle</span>
+                    <span data-design-text-token="label-md" class="font-label text-label-md">Cancel Execution</span>
+                  </button>
+                </div>
+
+                <!-- State 3 Actions: Completed -->
+                <div id="actions-completed" class="hidden flex-wrap items-center gap-3 pt-4 border-t border-border-subtle">
+                  <button id="download-results-btn" type="button" class="inline-flex items-center gap-2 px-4 py-2.5 rounded bg-gradient-to-r from-hero-indigo to-electric-indigo text-text-primary hover:shadow-[0_0_24px_rgba(99,102,241,0.35)] transition-all">
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">download</span>
+                    <span data-design-text-token="label-md" class="font-label text-label-md">Download Results</span>
+                  </button>
+                  <a href="../execution-history/ExecutionHistory.html" class="inline-flex items-center gap-2 px-4 py-2.5 rounded bg-elevated-navy border border-border-subtle text-text-primary hover:border-success transition-colors">
+                    <span class="material-symbols-outlined text-[18px] text-success" aria-hidden="true">history</span>
+                    <span data-design-text-token="label-md" class="font-label text-label-md">View Execution</span>
+                  </a>
+                  <button type="button" class="save-automation-trigger inline-flex items-center gap-2 px-4 py-2.5 rounded bg-elevated-navy border border-border-subtle text-text-primary hover:border-electric-indigo transition-colors">
+                    <span class="material-symbols-outlined text-[18px] text-text-secondary" aria-hidden="true">bookmark_add</span>
+                    <span data-design-text-token="label-md" class="font-label text-label-md">Save as Automation</span>
+                  </button>
+                  <button id="reset-plan-btn" type="button" class="inline-flex items-center gap-2 px-3 py-2.5 rounded bg-transparent text-text-secondary hover:bg-elevated-navy hover:text-text-primary transition-colors ml-auto">
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">replay</span>
+                    <span data-design-text-token="label-md" class="font-label text-label-md">Reset Plan</span>
+                  </button>
+                </div>
+
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Enhanced Bottom Prompt Composer -->
+        <section aria-label="Prompt composer" class="bg-card-navy border border-border-subtle rounded-xl p-4 sm:p-5 flex flex-col gap-3.5 shadow-[0_0_24px_rgba(11,16,32,0.45)]">
+          <!-- Example Prompts Row -->
+          <div class="flex flex-wrap items-center gap-2">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-text-secondary mr-1">Examples:</span>
+            <button type="button" data-prompt="Clean my spreadsheet, remove duplicate rows, and flag missing emails." class="composer-example px-2.5 py-1 rounded-full bg-deep-navy border border-border-subtle font-label text-label-sm text-text-secondary hover:border-electric-cyan hover:text-text-primary transition-colors">
+              Remove CSV duplicates
+            </button>
+            <button type="button" data-prompt="Generate personalized reminder messages from my customer follow-up list." class="composer-example px-2.5 py-1 rounded-full bg-deep-navy border border-border-subtle font-label text-label-sm text-text-secondary hover:border-electric-cyan hover:text-text-primary transition-colors">
+              Draft bulk reminders
+            </button>
+            <button type="button" data-prompt="Summarize weekly workflow execution metrics and highlight failed runs." class="composer-example px-2.5 py-1 rounded-full bg-deep-navy border border-border-subtle font-label text-label-sm text-text-secondary hover:border-electric-cyan hover:text-text-primary transition-colors">
+              Weekly ops report
+            </button>
+          </div>
+
+          <form id="chat-form" class="flex flex-col gap-3">
+            <!-- Compact File Attachment Preview Chip -->
+            <div id="composer-attachment-preview" class="inline-flex items-center justify-between gap-3 self-start px-3 py-1.5 rounded-md bg-deep-navy border border-electric-cyan/35">
+              <div class="flex items-center gap-2">
+                <span class="material-symbols-outlined text-[16px] text-electric-cyan" aria-hidden="true">description</span>
+                <span id="attachment-filename" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-text-primary">student_roster_fall.csv</span>
+                <span id="attachment-meta" data-design-text-token="label-sm" class="font-label text-label-sm text-text-secondary tabular-nums">420 rows · 48 KB</span>
+              </div>
+              <button type="button" id="remove-attachment-btn" aria-label="Remove attachment" class="inline-flex items-center justify-center w-5 h-5 rounded text-text-secondary hover:bg-elevated-navy hover:text-text-primary transition-colors">
+                <span class="material-symbols-outlined text-[14px]" aria-hidden="true">close</span>
+              </button>
+            </div>
+
+            <label for="chat-input" class="sr-only">Describe a task you want to automate</label>
+            <textarea id="chat-input" rows="3" placeholder="Describe a task you want to automate, or paste instructions for LoopLess AI..." class="w-full rounded-lg bg-deep-navy border border-border-subtle p-3.5 text-body-md text-text-primary placeholder:text-text-secondary focus:border-electric-cyan focus:ring-1 focus:ring-neon-cyan focus:outline-none resize-none leading-relaxed"></textarea>
+
+            <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+              <div class="flex flex-wrap items-center gap-2">
+                <button type="button" id="attach-file-btn" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-md bg-deep-navy border border-border-subtle font-label text-label-sm text-text-secondary hover:bg-elevated-navy hover:text-text-primary hover:border-electric-cyan transition-colors">
+                  <span class="material-symbols-outlined text-[16px] text-electric-cyan" aria-hidden="true">attach_file</span>
+                  <span>Attach File</span>
+                </button>
+                <button type="button" id="clear-chat-btn" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-md bg-transparent font-label text-label-sm text-text-secondary hover:bg-elevated-navy hover:text-text-primary transition-colors">
+                  <span>Clear</span>
+                </button>
+              </div>
+
+              <div class="flex items-center gap-3.5">
+                <div class="hidden sm:inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-deep-navy border border-border-subtle">
+                  <span class="w-2 h-2 rounded-full bg-electric-cyan" aria-hidden="true"></span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-text-secondary">AI Assistant Ready · Planner v2.4</span>
+                </div>
+                <button type="submit" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-md bg-electric-cyan text-midnight hover:bg-neon-cyan hover:shadow-[0_0_24px_rgba(34,211,238,0.28)] transition-all">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">send</span>
+                  <span data-design-text-token="label-md" class="font-label text-label-md font-semibold">Send</span>
+                </button>
+              </div>
+            </div>
+          </form>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast-container" aria-live="polite" class="fixed bottom-5 right-5 z-50 hidden">
+    <div class="flex items-center gap-3 px-4 py-3 rounded-md bg-elevated-navy border border-electric-cyan shadow-[0_0_24px_rgba(34,211,238,0.16)]">
+      <span class="material-symbols-outlined text-[20px] text-electric-cyan" aria-hidden="true">check_circle</span>
+      <span id="toast-message" data-design-text-token="label-md" class="font-label text-label-md text-text-primary">Done</span>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const sidebar = document.getElementById('app-sidebar');
+      const backdrop = document.getElementById('sidebar-backdrop');
+      const openBtn = document.getElementById('open-sidebar-btn');
+      const closeBtn = document.getElementById('close-sidebar-btn');
+      function toggleSidebar(open) {
+        if (!sidebar || !backdrop) return;
+        sidebar.classList.toggle('-translate-x-full', !open);
+        backdrop.classList.toggle('hidden', !open);
+      }
+      if (openBtn) openBtn.addEventListener('click', () => toggleSidebar(true));
+      if (closeBtn) closeBtn.addEventListener('click', () => toggleSidebar(false));
+      if (backdrop) backdrop.addEventListener('click', () => toggleSidebar(false));
+
+      const toastEl = document.getElementById('toast-container');
+      const toastMsg = document.getElementById('toast-message');
+      let toastTimer = null;
+      function showToast(msg) {
+        if (!toastEl || !toastMsg) return;
+        toastMsg.textContent = msg;
+        toastEl.classList.remove('hidden');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.add('hidden'), 3000);
+      }
+
+      const emptyState = document.getElementById('ai-empty-state');
+      const chatThread = document.getElementById('ai-chat-thread');
+      const toggleEmptyBtn = document.getElementById('toggle-empty-btn');
+      if (toggleEmptyBtn && emptyState && chatThread) {
+        toggleEmptyBtn.addEventListener('click', () => {
+          const showingEmpty = !emptyState.classList.contains('hidden');
+          emptyState.classList.toggle('hidden', showingEmpty);
+          emptyState.classList.toggle('flex', !showingEmpty);
+          chatThread.classList.toggle('hidden', !showingEmpty);
+        });
+      }
+
+      // Three-state Workflow Plan controller: 'ready' | 'running' | 'completed'
+      const planCard = document.getElementById('workflow-plan-card');
+      const badgeReady = document.getElementById('status-badge-ready');
+      const badgeRunning = document.getElementById('status-badge-running');
+      const badgeCompleted = document.getElementById('status-badge-completed');
+      const panelRunning = document.getElementById('execution-running-panel');
+      const panelCompleted = document.getElementById('execution-completed-panel');
+      const actionsReady = document.getElementById('actions-ready');
+      const actionsRunning = document.getElementById('actions-running');
+      const actionsCompleted = document.getElementById('actions-completed');
+      const runningLabel = document.getElementById('running-step-label');
+      const runningPercent = document.getElementById('running-percent');
+      const runningBar = document.getElementById('running-progress-bar');
+      const stateSwitchBtns = document.querySelectorAll('.state-switch-btn');
+      const timelineSteps = document.querySelectorAll('#workflow-timeline .timeline-step');
+      let runTimer = null;
+
+      function updateTimelineForState(state, activeStep = 3) {
+        timelineSteps.forEach((li) => {
+          const stepNum = Number(li.getAttribute('data-step'));
+          const node = li.querySelector('.step-node');
+          const icon = li.querySelector('.step-icon');
+          const line = li.querySelector('.step-line');
+          const status = li.querySelector('.step-status');
+          if (!node || !icon || !status) return;
+
+          // Reset base classes
+          node.className = 'step-node w-9 h-9 rounded-full bg-deep-navy border flex items-center justify-center shrink-0 transition-colors';
+          icon.className = 'step-icon material-symbols-outlined text-[18px] transition-colors';
+          if (line) line.className = 'step-line w-px flex-1 min-h-[24px] my-1 transition-colors';
+          status.className = 'step-status px-2.5 py-1 rounded-full bg-deep-navy border font-label text-label-sm transition-colors';
+
+          if (state === 'ready') {
+            node.classList.add('border-electric-cyan/60');
+            icon.classList.add('text-electric-cyan');
+            if (line) line.classList.add('bg-border-subtle');
+            status.classList.add('border-border-subtle', 'text-text-secondary');
+            status.textContent = 'Pending';
+          } else if (state === 'running') {
+            if (stepNum < activeStep) {
+              node.classList.add('border-success/70');
+              icon.classList.add('text-success');
+              if (line) line.classList.add('bg-success/50');
+              status.classList.add('border-success/40', 'text-success');
+              status.textContent = 'Completed';
+            } else if (stepNum === activeStep) {
+              node.classList.add('border-neon-cyan', 'shadow-[0_0_24px_rgba(34,211,238,0.22)]');
+              icon.classList.add('text-neon-cyan');
+              if (line) line.classList.add('bg-electric-cyan/40');
+              status.classList.add('border-electric-cyan/50', 'text-neon-cyan');
+              status.textContent = 'Running';
+            } else {
+              node.classList.add('border-border-subtle');
+              icon.classList.add('text-text-secondary');
+              if (line) line.classList.add('bg-border-subtle');
+              status.classList.add('border-border-subtle', 'text-text-secondary');
+              status.textContent = 'Queued';
+            }
+          } else if (state === 'completed') {
+            node.classList.add('border-success/70');
+            icon.classList.add('text-success');
+            if (line) line.classList.add('bg-success/50');
+            status.classList.add('border-success/40', 'text-success');
+            status.textContent = 'Completed';
+          }
+        });
+      }
+
+      function setWorkflowState(state) {
+        clearTimeout(runTimer);
+        if (badgeReady) badgeReady.classList.toggle('hidden', state !== 'ready');
+        if (badgeRunning) badgeRunning.classList.toggle('hidden', state !== 'running');
+        if (badgeCompleted) badgeCompleted.classList.toggle('hidden', state !== 'completed');
+
+        if (panelRunning) panelRunning.classList.toggle('hidden', state !== 'running');
+        if (panelCompleted) panelCompleted.classList.toggle('hidden', state !== 'completed');
+
+        if (actionsReady) actionsReady.classList.toggle('hidden', state !== 'ready');
+        if (actionsRunning) {
+          actionsRunning.classList.toggle('hidden', state !== 'running');
+          actionsRunning.classList.toggle('flex', state === 'running');
+        }
+        if (actionsCompleted) {
+          actionsCompleted.classList.toggle('hidden', state !== 'completed');
+          actionsCompleted.classList.toggle('flex', state === 'completed');
+        }
+
+        if (planCard) {
+          planCard.classList.remove('border-electric-cyan/35', 'border-electric-indigo/60', 'border-success/45');
+          if (state === 'ready') planCard.classList.add('border-electric-cyan/35');
+          if (state === 'running') planCard.classList.add('border-electric-indigo/60');
+          if (state === 'completed') planCard.classList.add('border-success/45');
+        }
+
+        stateSwitchBtns.forEach((btn) => {
+          const isTarget = btn.getAttribute('data-state-target') === state;
+          btn.classList.toggle('bg-active-nav', isTarget);
+          btn.classList.toggle('text-neon-cyan', isTarget);
+          btn.classList.toggle('text-text-secondary', !isTarget);
+        });
+
+        if (state === 'running') {
+          if (runningLabel) runningLabel.textContent = 'Running Step 3 of 5 · Identifying missing email addresses...';
+          if (runningPercent) runningPercent.textContent = '60%';
+          if (runningBar) runningBar.style.width = '60%';
+          updateTimelineForState('running', 3);
+        } else {
+          updateTimelineForState(state);
+        }
+      }
+
+      stateSwitchBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const target = btn.getAttribute('data-state-target');
+          if (target) setWorkflowState(target);
+        });
+      });
+
+      const approveBtn = document.getElementById('approve-execute-btn');
+      if (approveBtn) {
+        approveBtn.addEventListener('click', () => {
+          setWorkflowState('running');
+          showToast('Executing approved workflow...');
+          runTimer = setTimeout(() => {
+            if (runningLabel) runningLabel.textContent = 'Running Step 5 of 5 · Packaging clean outputs...';
+            if (runningPercent) runningPercent.textContent = '92%';
+            if (runningBar) runningBar.style.width = '92%';
+            updateTimelineForState('running', 5);
+            runTimer = setTimeout(() => {
+              setWorkflowState('completed');
+              showToast('Workflow completed. 420 rows processed.');
+            }, 900);
+          }, 900);
+        });
+      }
+
+      const cancelRunBtn = document.getElementById('cancel-run-btn');
+      if (cancelRunBtn) {
+        cancelRunBtn.addEventListener('click', () => {
+          setWorkflowState('ready');
+          showToast('Execution cancelled. Plan returned to ready state.');
+        });
+      }
+
+      const resetPlanBtn = document.getElementById('reset-plan-btn');
+      if (resetPlanBtn) {
+        resetPlanBtn.addEventListener('click', () => {
+          setWorkflowState('ready');
+          showToast('Workflow reset to Plan Ready.');
+        });
+      }
+
+      const downloadResultsBtn = document.getElementById('download-results-btn');
+      if (downloadResultsBtn) {
+        downloadResultsBtn.addEventListener('click', () => showToast('Prepared student_roster_cleaned.csv and reminder_drafts.json.'));
+      }
+
+      document.querySelectorAll('.save-automation-trigger').forEach((btn) => {
+        btn.addEventListener('click', () => showToast('Saved to My Automations.'));
+      });
+
+      const regenBtn = document.getElementById('regenerate-plan-btn');
+      if (regenBtn) {
+        regenBtn.addEventListener('click', () => {
+          setWorkflowState('ready');
+          showToast('Regenerated workflow plan with updated steps.');
+        });
+      }
+
+      const chatInput = document.getElementById('chat-input');
+      document.querySelectorAll('.suggested-prompt, .composer-example').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          if (chatInput) {
+            chatInput.value = btn.getAttribute('data-prompt') || '';
+            chatInput.focus();
+          }
+          if (emptyState && chatThread) {
+            emptyState.classList.add('hidden');
+            emptyState.classList.remove('flex');
+            chatThread.classList.remove('hidden');
+          }
+        });
+      });
+
+      const clearBtn = document.getElementById('clear-chat-btn');
+      if (clearBtn && chatInput) clearBtn.addEventListener('click', () => { chatInput.value = ''; });
+
+      const attachmentPreview = document.getElementById('composer-attachment-preview');
+      const removeAttachmentBtn = document.getElementById('remove-attachment-btn');
+      const attachFileBtn = document.getElementById('attach-file-btn');
+      if (removeAttachmentBtn && attachmentPreview) {
+        removeAttachmentBtn.addEventListener('click', () => {
+          attachmentPreview.classList.add('hidden');
+          showToast('Removed attachment from prompt.');
+        });
+      }
+      if (attachFileBtn && attachmentPreview) {
+        attachFileBtn.addEventListener('click', () => {
+          attachmentPreview.classList.remove('hidden');
+          showToast('Attached student_roster_fall.csv (420 rows).');
+        });
+      }
+
+      const chatForm = document.getElementById('chat-form');
+      if (chatForm) {
+        chatForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          if (emptyState && chatThread) {
+            emptyState.classList.add('hidden');
+            emptyState.classList.remove('flex');
+            chatThread.classList.remove('hidden');
+          }
+          setWorkflowState('ready');
+          showToast('AI Assistant generated an updated workflow plan.');
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

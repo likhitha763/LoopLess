@@ -1,0 +1,619 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LoopLess — Data Cleaner</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="71bf70d6734127ec===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'midnight': '#0B1020',
+        'sidebar-navy': '#0D1528',
+        'deep-navy': '#111A2E',
+        'card-navy': '#171F35',
+        'elevated-navy': '#202B45',
+        'active-nav': '#252B55',
+        'hero-indigo': '#3730A3',
+        'electric-indigo': '#6366F1',
+        'violet': '#8B5CF6',
+        'electric-cyan': '#22D3EE',
+        'neon-cyan': '#67E8F9',
+        'text-primary': '#F8FAFC',
+        'text-secondary': '#94A3B8',
+        'text-muted': '#64748B',
+        'border-subtle': '#29344D',
+        'success': '#34D399',
+        'warning': '#FBBF24',
+        'error': '#FB7185',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '32px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.72px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.56px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.36px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.24px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+  </style>
+</head>
+<body class="bg-midnight text-text-primary font-body antialiased selection:bg-electric-indigo selection:text-text-primary">
+
+  <div class="min-h-screen flex bg-midnight text-text-primary">
+    <div id="sidebar-backdrop" class="fixed inset-0 bg-midnight/80 z-30 hidden lg:hidden" aria-hidden="true"></div>
+
+    <!-- Persistent Left Sidebar -->
+    <aside id="app-sidebar" aria-label="Primary Navigation" class="fixed inset-y-0 left-0 z-40 w-[250px] shrink-0 min-h-screen bg-sidebar-navy border-r border-border-subtle flex flex-col justify-between transform -translate-x-full transition-transform duration-surface-enter ease-surface-enter lg:static lg:translate-x-0">
+      <div class="flex flex-col">
+        <div class="h-[72px] px-gutter-md flex items-center justify-between border-b border-border-subtle">
+          <a href="../dashboard/Dashboard.html" class="flex items-center gap-3 rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neon-cyan">
+            <div class="w-9 h-9 rounded-md bg-gradient-to-br from-hero-indigo to-electric-indigo border border-electric-cyan/40 flex items-center justify-center shadow-[0_0_24px_rgba(99,102,241,0.20)]">
+              <span class="material-symbols-outlined text-[20px] text-neon-cyan" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">bolt</span>
+            </div>
+            <div class="flex flex-col">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-text-primary tracking-tight leading-none">LoopLess</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm tracking-wider uppercase text-electric-cyan mt-1 leading-none">AI AUTOMATION WORKSPACE</span>
+            </div>
+          </a>
+          <button id="close-sidebar-btn" type="button" aria-label="Close navigation" class="lg:hidden inline-flex items-center justify-center w-8 h-8 rounded text-text-secondary hover:bg-elevated-navy hover:text-text-primary">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <nav class="p-3 flex flex-col gap-5 overflow-y-auto" aria-label="Workspace sections">
+          <div class="flex flex-col gap-1">
+            <span data-design-text-token="label-sm" class="px-3 pb-1 font-label text-label-sm uppercase tracking-wider text-text-secondary">Workspace</span>
+            <a href="../dashboard/Dashboard.html" class="flex items-center gap-3 px-3 py-2 rounded border border-transparent text-text-secondary hover:bg-card-navy hover:text-text-primary transition-colors">
+              <span class="material-symbols-outlined text-[19px] text-text-secondary" aria-hidden="true">space_dashboard</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md">Dashboard</span>
+            </a>
+            <a href="../ai-assistant/AIAssistant.html" class="flex items-center gap-3 px-3 py-2 rounded border border-transparent text-text-secondary hover:bg-card-navy hover:text-text-primary transition-colors">
+              <span class="material-symbols-outlined text-[19px] text-text-secondary" aria-hidden="true">auto_awesome</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md">AI Assistant</span>
+            </a>
+            <a href="../my-automations/MyAutomations.html" class="flex items-center justify-between gap-2 px-3 py-2 rounded border border-transparent text-text-secondary hover:bg-card-navy hover:text-text-primary transition-colors">
+              <span class="flex items-center gap-3">
+                <span class="material-symbols-outlined text-[19px] text-text-secondary" aria-hidden="true">account_tree</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md">My Automations</span>
+              </span>
+              <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-hero-indigo text-text-primary font-label tabular-nums">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">24</span>
+              </span>
+            </a>
+            <a href="../templates/Templates.html" class="flex items-center gap-3 px-3 py-2 rounded border border-transparent text-text-secondary hover:bg-card-navy hover:text-text-primary transition-colors">
+              <span class="material-symbols-outlined text-[19px] text-text-secondary" aria-hidden="true">layers</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md">Templates</span>
+            </a>
+            <a href="../workflow-builder/WorkflowBuilder.html" class="flex items-center gap-3 px-3 py-2 rounded border border-transparent text-text-secondary hover:bg-card-navy hover:text-text-primary transition-colors">
+              <span class="material-symbols-outlined text-[19px] text-text-secondary" aria-hidden="true">hub</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md">Workflow Builder</span>
+            </a>
+            <a href="../data-cleaner/DataCleaner.html" aria-current="page" class="flex items-center gap-3 px-3 py-2 rounded bg-active-nav border border-electric-indigo/40 text-neon-cyan shadow-[0_0_24px_rgba(34,211,238,0.10)]">
+              <span class="material-symbols-outlined text-[19px] text-electric-cyan" aria-hidden="true">cleaning_services</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md">Data Cleaner</span>
+            </a>
+            <a href="../message-studio/MessageStudio.html" class="flex items-center gap-3 px-3 py-2 rounded border border-transparent text-text-secondary hover:bg-card-navy hover:text-text-primary transition-colors">
+              <span class="material-symbols-outlined text-[19px] text-text-secondary" aria-hidden="true">forum</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md">Message Studio</span>
+            </a>
+          </div>
+
+          <div class="flex flex-col gap-1">
+            <span data-design-text-token="label-sm" class="px-3 pb-1 font-label text-label-sm uppercase tracking-wider text-text-secondary">Insights</span>
+            <a href="../execution-history/ExecutionHistory.html" class="flex items-center gap-3 px-3 py-2 rounded border border-transparent text-text-secondary hover:bg-card-navy hover:text-text-primary transition-colors">
+              <span class="material-symbols-outlined text-[19px] text-text-secondary" aria-hidden="true">history</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md">Execution History</span>
+            </a>
+            <a href="../analytics/Analytics.html" class="flex items-center gap-3 px-3 py-2 rounded border border-transparent text-text-secondary hover:bg-card-navy hover:text-text-primary transition-colors">
+              <span class="material-symbols-outlined text-[19px] text-text-secondary" aria-hidden="true">monitoring</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md">Analytics</span>
+            </a>
+          </div>
+
+          <div class="flex flex-col gap-1">
+            <span data-design-text-token="label-sm" class="px-3 pb-1 font-label text-label-sm uppercase tracking-wider text-text-secondary">Preferences</span>
+            <a href="../settings/Settings.html" class="flex items-center gap-3 px-3 py-2 rounded border border-transparent text-text-secondary hover:bg-card-navy hover:text-text-primary transition-colors">
+              <span class="material-symbols-outlined text-[19px] text-text-secondary" aria-hidden="true">settings</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md">Settings</span>
+            </a>
+            <a href="../help-support/HelpSupport.html" class="flex items-center gap-3 px-3 py-2 rounded border border-transparent text-text-secondary hover:bg-card-navy hover:text-text-primary transition-colors">
+              <span class="material-symbols-outlined text-[19px] text-text-secondary" aria-hidden="true">help</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md">Help &amp; Support</span>
+            </a>
+          </div>
+        </nav>
+      </div>
+
+      <div class="p-3 border-t border-border-subtle">
+        <div class="flex items-center justify-between gap-2 p-2 rounded-md bg-deep-navy border border-border-subtle">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <div class="w-8 h-8 rounded-full bg-active-nav border border-electric-indigo/50 flex items-center justify-center shrink-0">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-neon-cyan">AM</span>
+            </div>
+            <div class="flex flex-col min-w-0">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-text-primary truncate">Alex Mercer</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-text-secondary truncate">Ops Lead · Pro</span>
+            </div>
+          </div>
+          <a href="../settings/Settings.html" aria-label="Account settings" class="inline-flex items-center justify-center w-8 h-8 rounded text-text-secondary hover:bg-elevated-navy hover:text-text-primary">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">more_vert</span>
+          </a>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Column -->
+    <div class="flex-1 min-w-0 flex flex-col">
+      <header class="h-[72px] shrink-0 bg-sidebar-navy border-b border-border-subtle px-5 lg:px-8 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3 min-w-0">
+          <button id="open-sidebar-btn" type="button" aria-label="Open navigation" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded bg-deep-navy border border-border-subtle text-text-secondary">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+          </button>
+          <div class="flex flex-col min-w-0">
+            <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-text-primary truncate">Smart Data Cleaner</h1>
+            <p data-design-text-token="label-sm" class="hidden md:block font-label text-label-sm text-text-secondary truncate">Clean, organize and transform your data effortlessly.</p>
+          </div>
+        </div>
+        <span data-design-text-token="mono-sm" class="hidden sm:inline-flex items-center gap-2 px-3 py-1.5 rounded bg-deep-navy border border-border-subtle font-mono text-mono-sm text-electric-cyan">
+          student_roster_fall.csv · 184 KB
+        </span>
+      </header>
+
+      <main class="flex-1 p-5 sm:p-6 lg:p-7 flex flex-col gap-5 max-w-[1600px] w-full mx-auto">
+
+        <!-- 1. Compact CSV Upload & File Summary Bar -->
+        <section aria-label="Uploaded dataset" class="bg-card-navy border border-border-subtle rounded-lg px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-3 min-w-0">
+            <div class="w-9 h-9 rounded-md bg-deep-navy border border-electric-cyan/40 flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[18px] text-electric-cyan" aria-hidden="true">table_chart</span>
+            </div>
+            <div class="flex flex-wrap items-center gap-x-3 gap-y-1 min-w-0">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-text-primary">student_roster_fall.csv</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-text-secondary tabular-nums">420 rows · 6 columns · 184 KB</span>
+              <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-deep-navy border border-success/40 font-label text-label-sm text-success">
+                <span class="w-1.5 h-1.5 rounded-full bg-success" aria-hidden="true"></span>
+                <span>Loaded</span>
+              </span>
+            </div>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <button type="button" id="browse-csv-btn" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-elevated-navy border border-border-subtle font-label text-label-sm text-text-primary hover:border-electric-cyan transition-colors">
+              <span class="material-symbols-outlined text-[16px] text-electric-cyan" aria-hidden="true">upload_file</span>
+              <span>Replace CSV</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- 2. Result Summary + Before/After Comparison -->
+        <section aria-label="Cleaning summary" class="flex flex-col gap-3">
+          <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 items-stretch">
+            <article class="bg-card-navy border border-border-subtle rounded-lg px-4 py-3 flex flex-col gap-0.5">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-text-secondary">Original Rows</span>
+              <span data-design-text-token="headline-md" class="font-headline text-headline-md text-text-primary tabular-nums">420</span>
+            </article>
+            <article class="bg-card-navy border border-border-subtle rounded-lg px-4 py-3 flex flex-col gap-0.5">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-text-secondary">Final Rows</span>
+              <span data-design-text-token="headline-md" class="font-headline text-headline-md text-success tabular-nums">401</span>
+            </article>
+            <article class="bg-card-navy border border-border-subtle rounded-lg px-4 py-3 flex flex-col gap-0.5">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-text-secondary">Duplicates Removed</span>
+              <span data-design-text-token="headline-md" class="font-headline text-headline-md text-electric-cyan tabular-nums">19</span>
+            </article>
+            <article class="bg-card-navy border border-border-subtle rounded-lg px-4 py-3 flex flex-col gap-0.5">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-text-secondary">Missing Values</span>
+              <span data-design-text-token="headline-md" class="font-headline text-headline-md text-warning tabular-nums">7</span>
+            </article>
+            <article class="bg-card-navy border border-border-subtle rounded-lg px-4 py-3 flex flex-col gap-0.5">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-text-secondary">Invalid Records</span>
+              <span data-design-text-token="headline-md" class="font-headline text-headline-md text-error tabular-nums">3</span>
+            </article>
+          </div>
+
+          <!-- Before / After Comparison Strip -->
+          <div class="bg-deep-navy border border-border-subtle rounded-lg px-4 py-2.5 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex flex-wrap items-center gap-3 text-body-md font-body">
+              <span class="inline-flex items-center gap-1.5 font-label text-label-sm uppercase tracking-wider text-text-secondary">
+                <span class="material-symbols-outlined text-[16px] text-text-secondary" aria-hidden="true">compare_arrows</span>
+                <span>Before / After</span>
+              </span>
+              <span class="text-text-secondary tabular-nums">Before: <span class="text-text-primary">420 rows</span> · 19 duplicates · 14 whitespace issues</span>
+              <span class="material-symbols-outlined text-[16px] text-electric-cyan" aria-hidden="true">arrow_forward</span>
+              <span class="text-text-secondary tabular-nums">After: <span class="text-success font-medium">401 valid rows</span> · 0 duplicates · <span class="text-warning">7 missing emails flagged</span></span>
+            </div>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-neon-cyan tabular-nums">95.5% clean rate</span>
+          </div>
+        </section>
+
+        <!-- 3. Main Workspace: Large Spreadsheet Area (Left/Center) + Right Cleaning Assistant Panel -->
+        <div class="flex-1 flex flex-col xl:flex-row gap-5 items-stretch min-h-0">
+
+          <!-- Largest Section: Cleaning Operations Bar + Toolbar + Spreadsheet Preview + Bottom Action Bar -->
+          <div class="flex-1 min-w-0 flex flex-col gap-4">
+
+            <!-- Compact Cleaning Operations Bar (8 Operations) -->
+            <section aria-label="Cleaning operations" class="bg-card-navy border border-border-subtle rounded-lg p-3.5 flex flex-col gap-2.5">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-2">
+                  <span class="material-symbols-outlined text-[18px] text-electric-cyan" aria-hidden="true">tune</span>
+                  <h2 data-design-text-token="label-lg" class="font-label text-label-lg text-text-primary">Cleaning Operations</h2>
+                </div>
+                <span id="ops-count" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-neon-cyan tabular-nums">5 of 8 active</span>
+              </div>
+              <div class="flex flex-wrap gap-2">
+                <label class="op-check inline-flex items-center gap-2 px-3 py-1.5 rounded bg-deep-navy border border-border-subtle hover:border-electric-cyan cursor-pointer transition-colors"><input type="checkbox" checked class="rounded bg-card-navy border-border-subtle text-electric-cyan focus:ring-neon-cyan"><span data-design-text-token="label-sm" class="font-label text-label-sm text-text-primary">Remove Duplicates</span></label>
+                <label class="op-check inline-flex items-center gap-2 px-3 py-1.5 rounded bg-deep-navy border border-border-subtle hover:border-electric-cyan cursor-pointer transition-colors"><input type="checkbox" checked class="rounded bg-card-navy border-border-subtle text-electric-cyan focus:ring-neon-cyan"><span data-design-text-token="label-sm" class="font-label text-label-sm text-text-primary">Remove Empty Rows</span></label>
+                <label class="op-check inline-flex items-center gap-2 px-3 py-1.5 rounded bg-deep-navy border border-border-subtle hover:border-electric-cyan cursor-pointer transition-colors"><input type="checkbox" checked class="rounded bg-card-navy border-border-subtle text-electric-cyan focus:ring-neon-cyan"><span data-design-text-token="label-sm" class="font-label text-label-sm text-text-primary">Find Missing Values</span></label>
+                <label class="op-check inline-flex items-center gap-2 px-3 py-1.5 rounded bg-deep-navy border border-border-subtle hover:border-electric-cyan cursor-pointer transition-colors"><input type="checkbox" checked class="rounded bg-card-navy border-border-subtle text-electric-cyan focus:ring-neon-cyan"><span data-design-text-token="label-sm" class="font-label text-label-sm text-text-primary">Trim Whitespace</span></label>
+                <label class="op-check inline-flex items-center gap-2 px-3 py-1.5 rounded bg-deep-navy border border-border-subtle hover:border-electric-cyan cursor-pointer transition-colors"><input type="checkbox" class="rounded bg-card-navy border-border-subtle text-electric-cyan focus:ring-neon-cyan"><span data-design-text-token="label-sm" class="font-label text-label-sm text-text-primary">Standardize Text</span></label>
+                <label class="op-check inline-flex items-center gap-2 px-3 py-1.5 rounded bg-deep-navy border border-border-subtle hover:border-electric-cyan cursor-pointer transition-colors"><input type="checkbox" class="rounded bg-card-navy border-border-subtle text-electric-cyan focus:ring-neon-cyan"><span data-design-text-token="label-sm" class="font-label text-label-sm text-text-primary">Normalize Dates</span></label>
+                <label class="op-check inline-flex items-center gap-2 px-3 py-1.5 rounded bg-deep-navy border border-border-subtle hover:border-electric-cyan cursor-pointer transition-colors"><input type="checkbox" checked class="rounded bg-card-navy border-border-subtle text-electric-cyan focus:ring-neon-cyan"><span data-design-text-token="label-sm" class="font-label text-label-sm text-text-primary">Validate Emails</span></label>
+                <label class="op-check inline-flex items-center gap-2 px-3 py-1.5 rounded bg-deep-navy border border-border-subtle hover:border-electric-cyan cursor-pointer transition-colors"><input type="checkbox" class="rounded bg-card-navy border-border-subtle text-electric-cyan focus:ring-neon-cyan"><span data-design-text-token="label-sm" class="font-label text-label-sm text-text-primary">Filter Columns</span></label>
+              </div>
+            </section>
+
+            <!-- Spreadsheet Container (Toolbar + Sticky-Header H/V Scrollable Table) -->
+            <section aria-label="Spreadsheet preview" class="flex-1 bg-card-navy border border-border-subtle rounded-lg overflow-hidden flex flex-col">
+              <!-- Clear Toolbar Above Table -->
+              <div class="px-4 py-3 bg-deep-navy border-b border-border-subtle flex flex-wrap items-center justify-between gap-3">
+                <div class="flex flex-wrap items-center gap-2">
+                  <div class="inline-flex items-center gap-1 p-1 rounded-md bg-card-navy border border-border-subtle" role="group" aria-label="Spreadsheet view mode">
+                    <button type="button" data-view="diff" class="view-mode-btn px-2.5 py-1 rounded font-label text-label-sm bg-active-nav text-neon-cyan transition-colors">Diff View</button>
+                    <button type="button" data-view="before" class="view-mode-btn px-2.5 py-1 rounded font-label text-label-sm text-text-secondary hover:text-text-primary transition-colors">Before</button>
+                    <button type="button" data-view="after" class="view-mode-btn px-2.5 py-1 rounded font-label text-label-sm text-text-secondary hover:text-text-primary transition-colors">After</button>
+                  </div>
+
+                  <div class="inline-flex items-center gap-1.5 ml-1">
+                    <button type="button" data-filter="all" class="row-filter-btn px-2.5 py-1 rounded bg-elevated-navy border border-electric-cyan/40 font-label text-label-sm text-text-primary">All (8)</button>
+                    <button type="button" data-filter="modified" class="row-filter-btn px-2.5 py-1 rounded bg-card-navy border border-border-subtle font-label text-label-sm text-text-secondary hover:text-text-primary">Modified</button>
+                    <button type="button" data-filter="removed" class="row-filter-btn px-2.5 py-1 rounded bg-card-navy border border-border-subtle font-label text-label-sm text-text-secondary hover:text-text-primary">Removed</button>
+                    <button type="button" data-filter="missing" class="row-filter-btn px-2.5 py-1 rounded bg-card-navy border border-border-subtle font-label text-label-sm text-text-secondary hover:text-text-primary">Missing</button>
+                  </div>
+                </div>
+
+                <!-- Color Legend -->
+                <div class="flex flex-wrap items-center gap-3 font-label text-label-sm">
+                  <span class="inline-flex items-center gap-1.5 text-neon-cyan"><span class="w-2.5 h-2.5 rounded-sm bg-electric-cyan/25 border border-electric-cyan" aria-hidden="true"></span>Modified</span>
+                  <span class="inline-flex items-center gap-1.5 text-error"><span class="w-2.5 h-2.5 rounded-sm bg-error/20 border border-error" aria-hidden="true"></span>Removed</span>
+                  <span class="inline-flex items-center gap-1.5 text-warning"><span class="w-2.5 h-2.5 rounded-sm bg-warning/20 border border-warning" aria-hidden="true"></span>Missing</span>
+                </div>
+              </div>
+
+              <!-- Horizontal & Vertical Scrollable Spreadsheet with Sticky Headers -->
+              <div class="overflow-auto max-h-[430px] flex-1">
+                <table class="w-full min-w-[780px] text-left border-collapse">
+                  <thead class="sticky top-0 z-10 bg-deep-navy border-b border-border-subtle shadow-[0_1px_0_#29344D]">
+                    <tr>
+                      <th class="w-12 px-3 py-2.5 font-mono text-mono-sm text-text-secondary border-r border-border-subtle">#</th>
+                      <th class="px-3.5 py-2.5 font-label text-label-sm uppercase tracking-wider text-text-secondary border-r border-border-subtle">Student ID</th>
+                      <th class="px-3.5 py-2.5 font-label text-label-sm uppercase tracking-wider text-text-secondary border-r border-border-subtle">Full Name</th>
+                      <th class="px-3.5 py-2.5 font-label text-label-sm uppercase tracking-wider text-text-secondary border-r border-border-subtle">Email</th>
+                      <th class="px-3.5 py-2.5 font-label text-label-sm uppercase tracking-wider text-text-secondary border-r border-border-subtle">Program</th>
+                      <th class="px-3.5 py-2.5 font-label text-label-sm uppercase tracking-wider text-text-secondary border-r border-border-subtle">Enrolled</th>
+                      <th class="px-3.5 py-2.5 font-label text-label-sm uppercase tracking-wider text-text-secondary">Status</th>
+                    </tr>
+                  </thead>
+                  <tbody id="spreadsheet-body" class="divide-y divide-border-subtle font-body text-body-md">
+                    <!-- Row 1: Selected Row + Modified Cell (Cyan) + Selected Cell (Indigo Border) -->
+                    <tr data-row-state="modified" class="sheet-row bg-active-nav/40 ring-1 ring-inset ring-electric-indigo cursor-pointer">
+                      <td class="px-3 py-2.5 font-mono text-mono-sm text-neon-cyan tabular-nums border-r border-border-subtle">1</td>
+                      <td class="px-3.5 py-2.5 font-mono text-mono-sm text-text-primary border-r border-border-subtle">STU-1042</td>
+                      <td class="px-3.5 py-2.5 bg-electric-cyan/15 text-neon-cyan border border-electric-indigo">Maya Lin <span class="font-mono text-mono-sm text-electric-cyan">(trimmed)</span></td>
+                      <td class="px-3.5 py-2.5 text-text-primary border-r border-border-subtle">maya.lin@northstar.edu</td>
+                      <td class="px-3.5 py-2.5 text-text-primary border-r border-border-subtle">Data Science</td>
+                      <td class="px-3.5 py-2.5 font-mono text-mono-sm text-text-primary tabular-nums border-r border-border-subtle">2026-09-01</td>
+                      <td class="px-3.5 py-2.5 text-success font-label text-label-sm">Cleaned</td>
+                    </tr>
+
+                    <!-- Row 2: Removed Duplicate Row (Subtle Rose Background) -->
+                    <tr data-row-state="removed" class="sheet-row bg-error/10 cursor-pointer hover:bg-error/15">
+                      <td class="px-3 py-2.5 font-mono text-mono-sm text-error tabular-nums border-r border-border-subtle">2</td>
+                      <td class="px-3.5 py-2.5 font-mono text-mono-sm text-error line-through border-r border-border-subtle">STU-1042</td>
+                      <td class="px-3.5 py-2.5 text-text-secondary line-through border-r border-border-subtle">Maya Lin</td>
+                      <td class="px-3.5 py-2.5 text-text-secondary line-through border-r border-border-subtle">maya.lin@northstar.edu</td>
+                      <td class="px-3.5 py-2.5 text-text-secondary line-through border-r border-border-subtle">Data Science</td>
+                      <td class="px-3.5 py-2.5 font-mono text-mono-sm text-text-secondary line-through tabular-nums border-r border-border-subtle">2026-09-01</td>
+                      <td class="px-3.5 py-2.5 text-error font-label text-label-sm">Duplicate Removed</td>
+                    </tr>
+
+                    <!-- Row 3: Missing Value Indicator (Amber) -->
+                    <tr data-row-state="missing" class="sheet-row bg-card-navy hover:bg-elevated-navy cursor-pointer">
+                      <td class="px-3 py-2.5 font-mono text-mono-sm text-text-secondary tabular-nums border-r border-border-subtle">3</td>
+                      <td class="px-3.5 py-2.5 font-mono text-mono-sm text-text-primary border-r border-border-subtle">STU-1043</td>
+                      <td class="px-3.5 py-2.5 text-text-primary border-r border-border-subtle">Devon Brooks</td>
+                      <td class="px-3.5 py-2.5 bg-warning/15 text-warning border-r border-border-subtle">
+                        <span class="inline-flex items-center gap-1 font-label text-label-sm">
+                          <span class="material-symbols-outlined text-[15px]" aria-hidden="true">warning</span>
+                          Missing Email
+                        </span>
+                      </td>
+                      <td class="px-3.5 py-2.5 text-text-primary border-r border-border-subtle">AI Systems</td>
+                      <td class="px-3.5 py-2.5 font-mono text-mono-sm text-text-primary tabular-nums border-r border-border-subtle">2026-09-01</td>
+                      <td class="px-3.5 py-2.5 text-warning font-label text-label-sm">Flagged</td>
+                    </tr>
+
+                    <!-- Row 4: Modified Cell (Cyan) -->
+                    <tr data-row-state="modified" class="sheet-row bg-deep-navy hover:bg-elevated-navy cursor-pointer">
+                      <td class="px-3 py-2.5 font-mono text-mono-sm text-text-secondary tabular-nums border-r border-border-subtle">4</td>
+                      <td class="px-3.5 py-2.5 font-mono text-mono-sm text-text-primary border-r border-border-subtle">STU-1044</td>
+                      <td class="px-3.5 py-2.5 text-text-primary border-r border-border-subtle">Elena Rostova</td>
+                      <td class="px-3.5 py-2.5 bg-electric-cyan/15 text-neon-cyan border-r border-border-subtle">elena.r@northstar.edu</td>
+                      <td class="px-3.5 py-2.5 text-text-primary border-r border-border-subtle">Automation Ops</td>
+                      <td class="px-3.5 py-2.5 font-mono text-mono-sm text-text-primary tabular-nums border-r border-border-subtle">2026-09-02</td>
+                      <td class="px-3.5 py-2.5 text-success font-label text-label-sm">Cleaned</td>
+                    </tr>
+
+                    <!-- Row 5: Valid Row -->
+                    <tr data-row-state="valid" class="sheet-row bg-card-navy hover:bg-elevated-navy cursor-pointer">
+                      <td class="px-3 py-2.5 font-mono text-mono-sm text-text-secondary tabular-nums border-r border-border-subtle">5</td>
+                      <td class="px-3.5 py-2.5 font-mono text-mono-sm text-text-primary border-r border-border-subtle">STU-1045</td>
+                      <td class="px-3.5 py-2.5 text-text-primary border-r border-border-subtle">Marcus Vance</td>
+                      <td class="px-3.5 py-2.5 text-text-primary border-r border-border-subtle">m.vance@northstar.edu</td>
+                      <td class="px-3.5 py-2.5 text-text-primary border-r border-border-subtle">Cloud Eng</td>
+                      <td class="px-3.5 py-2.5 font-mono text-mono-sm text-text-primary tabular-nums border-r border-border-subtle">2026-09-02</td>
+                      <td class="px-3.5 py-2.5 text-success font-label text-label-sm">Valid</td>
+                    </tr>
+
+                    <!-- Row 6: Missing Value (Amber) -->
+                    <tr data-row-state="missing" class="sheet-row bg-deep-navy hover:bg-elevated-navy cursor-pointer">
+                      <td class="px-3 py-2.5 font-mono text-mono-sm text-text-secondary tabular-nums border-r border-border-subtle">6</td>
+                      <td class="px-3.5 py-2.5 font-mono text-mono-sm text-text-primary border-r border-border-subtle">STU-1046</td>
+                      <td class="px-3.5 py-2.5 text-text-primary border-r border-border-subtle">Priya Nair</td>
+                      <td class="px-3.5 py-2.5 bg-warning/15 text-warning border-r border-border-subtle">
+                        <span class="inline-flex items-center gap-1 font-label text-label-sm">
+                          <span class="material-symbols-outlined text-[15px]" aria-hidden="true">warning</span>
+                          Missing Email
+                        </span>
+                      </td>
+                      <td class="px-3.5 py-2.5 text-text-primary border-r border-border-subtle">Data Science</td>
+                      <td class="px-3.5 py-2.5 font-mono text-mono-sm text-text-primary tabular-nums border-r border-border-subtle">2026-09-03</td>
+                      <td class="px-3.5 py-2.5 text-warning font-label text-label-sm">Flagged</td>
+                    </tr>
+
+                    <!-- Row 7: Removed Empty Row (Rose) -->
+                    <tr data-row-state="removed" class="sheet-row bg-error/10 hover:bg-error/15 cursor-pointer">
+                      <td class="px-3 py-2.5 font-mono text-mono-sm text-error tabular-nums border-r border-border-subtle">7</td>
+                      <td class="px-3.5 py-2.5 font-mono text-mono-sm text-text-secondary line-through border-r border-border-subtle">—</td>
+                      <td class="px-3.5 py-2.5 text-text-secondary line-through border-r border-border-subtle">Empty Row</td>
+                      <td class="px-3.5 py-2.5 text-text-secondary line-through border-r border-border-subtle">—</td>
+                      <td class="px-3.5 py-2.5 text-text-secondary line-through border-r border-border-subtle">—</td>
+                      <td class="px-3.5 py-2.5 font-mono text-mono-sm text-text-secondary line-through border-r border-border-subtle">—</td>
+                      <td class="px-3.5 py-2.5 text-error font-label text-label-sm">Empty Removed</td>
+                    </tr>
+
+                    <!-- Row 8: Valid Row -->
+                    <tr data-row-state="valid" class="sheet-row bg-card-navy hover:bg-elevated-navy cursor-pointer">
+                      <td class="px-3 py-2.5 font-mono text-mono-sm text-text-secondary tabular-nums border-r border-border-subtle">8</td>
+                      <td class="px-3.5 py-2.5 font-mono text-mono-sm text-text-primary border-r border-border-subtle">STU-1047</td>
+                      <td class="px-3.5 py-2.5 text-text-primary border-r border-border-subtle">Hannah Cho</td>
+                      <td class="px-3.5 py-2.5 text-text-primary border-r border-border-subtle">hannah.cho@northstar.edu</td>
+                      <td class="px-3.5 py-2.5 text-text-primary border-r border-border-subtle">AI Systems</td>
+                      <td class="px-3.5 py-2.5 font-mono text-mono-sm text-text-primary tabular-nums border-r border-border-subtle">2026-09-03</td>
+                      <td class="px-3.5 py-2.5 text-success font-label text-label-sm">Valid</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </section>
+
+            <!-- Bottom Action Bar (All 5 Required Actions) -->
+            <section aria-label="Cleaning actions" class="bg-card-navy border border-border-subtle rounded-lg px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+              <div class="flex flex-wrap items-center gap-2.5">
+                <button type="button" id="preview-clean-btn" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded bg-elevated-navy border border-border-subtle font-label text-label-md text-text-primary hover:border-electric-cyan transition-colors">
+                  <span class="material-symbols-outlined text-[18px] text-electric-cyan" aria-hidden="true">visibility</span>
+                  <span>Preview Changes</span>
+                </button>
+                <button type="button" id="undo-clean-btn" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded bg-elevated-navy border border-border-subtle font-label text-label-md text-text-primary hover:border-electric-indigo transition-colors">
+                  <span class="material-symbols-outlined text-[18px] text-text-secondary" aria-hidden="true">undo</span>
+                  <span>Undo Changes</span>
+                </button>
+                <button type="button" id="apply-clean-btn" class="inline-flex items-center gap-1.5 px-4 py-2 rounded bg-gradient-to-r from-hero-indigo to-electric-indigo font-label text-label-md text-text-primary hover:shadow-[0_0_24px_rgba(99,102,241,0.35)] transition-all">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">check</span>
+                  <span>Apply Cleaning</span>
+                </button>
+              </div>
+              <div class="flex flex-wrap items-center gap-2.5">
+                <button type="button" id="download-csv-btn" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded bg-electric-cyan text-midnight font-label text-label-md hover:bg-neon-cyan transition-colors">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">download</span>
+                  <span>Download Cleaned CSV</span>
+                </button>
+                <button type="button" id="download-report-btn" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded bg-elevated-navy border border-border-subtle font-label text-label-md text-text-primary hover:border-success transition-colors">
+                  <span class="material-symbols-outlined text-[18px] text-success" aria-hidden="true">summarize</span>
+                  <span>Download Cleaning Report</span>
+                </button>
+              </div>
+            </section>
+          </div>
+
+          <!-- Right-Side Cleaning Assistant Panel -->
+          <aside aria-label="Cleaning Assistant" class="w-full xl:w-[300px] shrink-0 bg-card-navy border border-border-subtle rounded-lg p-4 sm:p-5 flex flex-col justify-between gap-5">
+            <div class="flex flex-col gap-4">
+              <div class="flex items-center justify-between pb-3 border-b border-border-subtle">
+                <div class="flex items-center gap-2">
+                  <span class="material-symbols-outlined text-[20px] text-electric-cyan" aria-hidden="true">auto_awesome</span>
+                  <h2 data-design-text-token="title-md" class="font-title text-title-md text-text-primary">Cleaning Assistant</h2>
+                </div>
+                <span class="w-2 h-2 rounded-full bg-electric-cyan" aria-hidden="true"></span>
+              </div>
+
+              <div class="flex flex-col gap-2">
+                <label for="ai-clean-prompt" class="font-label text-label-md text-text-primary">Describe cleaning rules</label>
+                <textarea id="ai-clean-prompt" rows="3" placeholder="Describe how you want your data cleaned..." class="w-full rounded-md bg-deep-navy border border-border-subtle p-3 text-body-md text-text-primary placeholder:text-text-secondary focus:border-electric-cyan focus:outline-none focus-visible:ring-2 focus-visible:ring-neon-cyan resize-none">Remove duplicate student IDs, trim whitespace on names, and flag missing emails.</textarea>
+                <button type="button" id="gen-clean-plan-btn" class="w-full py-2.5 rounded-md bg-electric-cyan text-midnight font-label text-label-md hover:bg-neon-cyan transition-colors">Generate Cleaning Plan</button>
+              </div>
+
+              <!-- AI Detected Issues -->
+              <div class="flex flex-col gap-2 pt-2 border-t border-border-subtle">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-wider text-electric-cyan">Detected Issues</span>
+                <div class="bg-deep-navy border border-border-subtle rounded-md p-3 flex flex-col gap-2">
+                  <div class="flex items-center justify-between">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-text-primary">Duplicate student_id</span>
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-error tabular-nums">19 rows</span>
+                  </div>
+                  <div class="flex items-center justify-between">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-text-primary">Missing email address</span>
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-warning tabular-nums">7 rows</span>
+                  </div>
+                  <div class="flex items-center justify-between">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-text-primary">Trailing whitespace</span>
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-neon-cyan tabular-nums">14 cells</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="bg-deep-navy border border-border-subtle rounded-md p-3 flex items-start gap-2">
+              <span class="material-symbols-outlined text-[16px] text-success shrink-0 mt-0.5" aria-hidden="true">shield</span>
+              <p data-design-text-token="label-sm" class="font-label text-label-sm text-text-secondary">Original file is never overwritten. Exports create a clean copy + audit report.</p>
+            </div>
+          </aside>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast-container" aria-live="polite" class="fixed bottom-5 right-5 z-50 hidden">
+    <div class="flex items-center gap-3 px-4 py-3 rounded-md bg-elevated-navy border border-electric-cyan shadow-[0_0_24px_rgba(34,211,238,0.16)]">
+      <span class="material-symbols-outlined text-[20px] text-electric-cyan" aria-hidden="true">check_circle</span>
+      <span id="toast-message" data-design-text-token="label-md" class="font-label text-label-md text-text-primary">Done</span>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const sidebar = document.getElementById('app-sidebar');
+      const backdrop = document.getElementById('sidebar-backdrop');
+      document.getElementById('open-sidebar-btn')?.addEventListener('click', () => { sidebar?.classList.remove('-translate-x-full'); backdrop?.classList.remove('hidden'); });
+      document.getElementById('close-sidebar-btn')?.addEventListener('click', () => { sidebar?.classList.add('-translate-x-full'); backdrop?.classList.add('hidden'); });
+      backdrop?.addEventListener('click', () => { sidebar?.classList.add('-translate-x-full'); backdrop?.classList.add('hidden'); });
+
+      const toastEl = document.getElementById('toast-container');
+      const toastMsg = document.getElementById('toast-message');
+      let t = null;
+      function showToast(msg) {
+        if (!toastEl || !toastMsg) return;
+        toastMsg.textContent = msg;
+        toastEl.classList.remove('hidden');
+        clearTimeout(t);
+        t = setTimeout(() => toastEl.classList.add('hidden'), 3000);
+      }
+
+      // Active operation count
+      const opsCount = document.getElementById('ops-count');
+      const opCheckboxes = document.querySelectorAll('.op-check input[type="checkbox"]');
+      function updateOpsCount() {
+        const checked = Array.from(opCheckboxes).filter((cb) => cb.checked).length;
+        if (opsCount) opsCount.textContent = `${checked} of ${opCheckboxes.length} active`;
+      }
+      opCheckboxes.forEach((cb) => cb.addEventListener('change', updateOpsCount));
+
+      // Row selection highlighting
+      const sheetRows = document.querySelectorAll('.sheet-row');
+      sheetRows.forEach((row) => {
+        row.addEventListener('click', () => {
+          sheetRows.forEach((r) => r.classList.remove('ring-1', 'ring-inset', 'ring-electric-indigo', 'bg-active-nav/40'));
+          row.classList.add('ring-1', 'ring-inset', 'ring-electric-indigo', 'bg-active-nav/40');
+        });
+      });
+
+      // Row filter buttons
+      const filterBtns = document.querySelectorAll('.row-filter-btn');
+      filterBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const filter = btn.getAttribute('data-filter');
+          filterBtns.forEach((b) => {
+            const active = b === btn;
+            b.classList.toggle('bg-elevated-navy', active);
+            b.classList.toggle('border-electric-cyan/40', active);
+            b.classList.toggle('text-text-primary', active);
+            b.classList.toggle('bg-card-navy', !active);
+            b.classList.toggle('border-border-subtle', !active);
+            b.classList.toggle('text-text-secondary', !active);
+          });
+          sheetRows.forEach((r) => {
+            const state = r.getAttribute('data-row-state');
+            r.classList.toggle('hidden', filter !== 'all' && state !== filter);
+          });
+        });
+      });
+
+      // View mode buttons
+      const viewBtns = document.querySelectorAll('.view-mode-btn');
+      viewBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          viewBtns.forEach((b) => {
+            const active = b === btn;
+            b.classList.toggle('bg-active-nav', active);
+            b.classList.toggle('text-neon-cyan', active);
+            b.classList.toggle('text-text-secondary', !active);
+          });
+          showToast(`Switched spreadsheet to ${btn.textContent} mode.`);
+        });
+      });
+
+      document.getElementById('preview-clean-btn')?.addEventListener('click', () => showToast('Previewing 5 cleaning rules across 420 rows.'));
+      document.getElementById('undo-clean-btn')?.addEventListener('click', () => showToast('Reverted uncommitted cleaning preview.'));
+      document.getElementById('apply-clean-btn')?.addEventListener('click', () => showToast('Applied cleaning rules: 401 clean rows ready.'));
+      document.getElementById('download-csv-btn')?.addEventListener('click', () => showToast('Cleaned CSV ready (401 rows).'));
+      document.getElementById('download-report-btn')?.addEventListener('click', () => showToast('Cleaning Report (19 duplicates, 7 missing emails) ready.'));
+      document.getElementById('gen-clean-plan-btn')?.addEventListener('click', () => showToast('AI updated cleaning rules from your instructions.'));
+    })();
+  </script>
+
+
+</body></html>
