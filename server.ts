@@ -243,6 +243,27 @@ async function startServer() {
     }
   });
 
+  app.use((error: unknown, req: express.Request, res: express.Response, next: express.NextFunction) => {
+    if (!req.path.startsWith("/api/")) {
+      next(error);
+      return;
+    }
+
+    const status =
+      error !== null &&
+      typeof error === "object" &&
+      "status" in error &&
+      typeof error.status === "number"
+        ? error.status
+        : 500;
+    const message = error instanceof Error ? error.message : "Unexpected API error.";
+    res.status(status).json({ error: message });
+  });
+
+  app.use("/api", (_req, res) => {
+    res.status(404).json({ error: "API endpoint not found." });
+  });
+
   if (process.env.NODE_ENV !== "production") {
     const { createServer: createViteServer } = await import("vite");
     const vite = await createViteServer({

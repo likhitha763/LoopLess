@@ -1,5 +1,6 @@
 import React, { useMemo, useState } from "react";
 import { useWorkspace } from "../context/WorkspaceContext";
+import { postAiRequest } from "../services/aiApi";
 import { INITIAL_GENERATED_MESSAGES } from "../data/initialData";
 import type { GeneratedMessageItem } from "../types/loopless";
 import { downloadTextFile } from "../utils/csvEngine";
@@ -117,18 +118,18 @@ export const MessageStudioView: React.FC = () => {
     setLoadingTemplate(true);
     setErrorMsg(null);
     try {
-      const res = await fetch("/api/ai/message-template", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ messageType, tone, prompt: trimmed }),
+      const data = await postAiRequest("/api/ai/message-template", {
+        messageType,
+        tone,
+        prompt: trimmed,
       });
-      const data = await res.json();
-      if (!res.ok) {
-        throw new Error(data.error || "Failed to generate message template.");
-      }
-      if (data.subject) setSubjectTemplate(data.subject);
-      if (data.body) setBodyTemplate(data.body);
-      if (Array.isArray(data.variables) && data.variables.length > 0) {
+      if (typeof data.subject === "string") setSubjectTemplate(data.subject);
+      if (typeof data.body === "string") setBodyTemplate(data.body);
+      if (
+        Array.isArray(data.variables) &&
+        data.variables.length > 0 &&
+        data.variables.every((variable): variable is string => typeof variable === "string")
+      ) {
         setTemplateVariables(data.variables);
       }
       showToast("Updated AI message template.");

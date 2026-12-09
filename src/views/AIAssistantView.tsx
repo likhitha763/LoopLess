@@ -1,9 +1,33 @@
 import React, { useEffect, useRef, useState } from "react";
 import { useWorkspace } from "../context/WorkspaceContext";
 import { exportRowsToCsv, downloadTextFile, parseCsvText, runCleaningPipeline } from "../utils/csvEngine";
+import { isJsonObject, postAiRequest } from "../services/aiApi";
 import type { AIWorkflowPlan } from "../types/loopless";
 
 type PlanState = "ready" | "running" | "completed";
+
+function isAIWorkflowPlan(value: unknown): value is AIWorkflowPlan {
+  if (
+    !isJsonObject(value) ||
+    typeof value.title !== "string" ||
+    typeof value.understanding !== "string" ||
+    typeof value.requiredInputs !== "string" ||
+    typeof value.expectedOutputs !== "string" ||
+    typeof value.estimatedTime !== "string" ||
+    !Array.isArray(value.steps)
+  ) {
+    return false;
+  }
+
+  return value.steps.every(
+    (step) =>
+      isJsonObject(step) &&
+      typeof step.title === "string" &&
+      typeof step.description === "string" &&
+      typeof step.category === "string" &&
+      typeof step.icon === "string"
+  );
+}
 
 export const AIAssistantView: React.FC = () => {
   const {
@@ -74,22 +98,17 @@ export const AIAssistantView: React.FC = () => {
 
     const startTime = performance.now();
     try {
-      const response = await fetch("/api/ai/plan", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          prompt: trimmed,
-          attachmentName: attachmentVisible ? csvFilename : undefined,
-          attachmentColumns: ["student_id", "full_name", "email", "program", "enrolled"],
-          attachmentRowCount: isSampleDataset ? 420 : rawCsvRows.length,
-        }),
+      const data = await postAiRequest("/api/ai/plan", {
+        prompt: trimmed,
+        attachmentName: attachmentVisible ? csvFilename : undefined,
+        attachmentColumns: ["student_id", "full_name", "email", "program", "enrolled"],
+        attachmentRowCount: isSampleDataset ? 420 : rawCsvRows.length,
       });
-      const data = await response.json();
-      if (!response.ok) {
-        throw new Error(data.error || "Failed to generate workflow plan.");
-      }
 
-      const generated = data.plan as AIWorkflowPlan;
+      if (!isAIWorkflowPlan(data.plan)) {
+        throw new Error("The AI service returned a workflow plan in an invalid format.");
+      }
+      const generated = data.plan;
       if (generated && Array.isArray(generated.steps) && generated.steps.length > 0) {
         setAiPlan(generated);
         setPlanState("ready");

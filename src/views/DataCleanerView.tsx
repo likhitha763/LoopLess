@@ -1,5 +1,6 @@
 import React, { useMemo, useRef, useState } from "react";
 import { useWorkspace } from "../context/WorkspaceContext";
+import { isJsonObject, postAiRequest } from "../services/aiApi";
 import type { CleaningOperationsState, DiffRowState } from "../types/loopless";
 import {
   downloadTextFile,
@@ -105,20 +106,25 @@ export const DataCleanerView: React.FC = () => {
     setAiError(null);
     try {
       const headers = ["student_id", "full_name", "email", "program", "enrolled"];
-      const res = await fetch("/api/ai/cleaning-plan", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ instruction: trimmed, columns: headers }),
+      const data = await postAiRequest("/api/ai/cleaning-plan", {
+        instruction: trimmed,
+        columns: headers,
       });
-      const data = await res.json();
-      if (!res.ok) {
-        throw new Error(data.error || "Failed to generate cleaning plan.");
-      }
-      if (data.operations) {
+      if (isJsonObject(data.operations)) {
+        const validOperations: Partial<CleaningOperationsState> = {};
+        for (const key of Object.keys(cleaningOps) as (keyof CleaningOperationsState)[]) {
+          if (typeof data.operations[key] === "boolean") {
+            validOperations[key] = data.operations[key];
+          }
+        }
         setPreviousOpsSnapshot(cleaningOps);
-        setCleaningOps((prev) => ({ ...prev, ...data.operations }));
+        setCleaningOps((prev) => ({ ...prev, ...validOperations }));
       }
-      setAiPlanSummary(data.summary || "Updated cleaning operations from your rules.");
+      setAiPlanSummary(
+        typeof data.summary === "string"
+          ? data.summary
+          : "Updated cleaning operations from your rules."
+      );
       showToast("AI cleaning plan applied to operations.");
     } catch (err) {
       const message = err instanceof Error ? err.message : "AI cleaning plan failed.";
